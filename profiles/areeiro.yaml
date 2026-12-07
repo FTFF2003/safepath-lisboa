@@ -1,0 +1,30 @@
+# Profile 'areeiro' — the v0.1 pilot (Freguesia do Areeiro). Kept so v0.1 results stay reproducible:
+# its data live in data/areeiro/ (moved, not re-downloaded) and its reports in documentation/areeiro/.
+# Overrides config/base.yaml.
+
+study_area:
+  place_name: "Areeiro, Lisboa, Portugal"
+  # Used only if the geocoder does not return a polygon for place_name.
+  # Approximate centre of Areeiro (Praça Francisco Sá Carneiro).
+  fallback_center:
+    lat: 38.7423
+    lon: -9.1340
+  fallback_radius_m: 1200
+  # The network and features are downloaded for the study area plus this margin, so routes can
+  # use paths just across the boundary (e.g. the Alameda garden, which the parish boundary cuts).
+  # Clicks remain limited to the study area itself.
+  network_buffer_m: 300
+
+# v0.1 reference: keep the v0.1 sidewalk-inference rule (no parallel-angle check), so the Areeiro routes and
+# scores stay identical to v0.1 (tests/test_regression_areeiro.py). The lisboa profile uses the v0.2 rule.
+estimation:
+  sidewalk_inference_max_angle_deg: null
+
+# v0.1 reference: keep the v0.1 lighting weights in perceived safety (v0.2 sets them to 0 for lisboa), so the
+# regression test still reproduces v0.1.
+scoring:
+  variable_weights:
+    perceived_safety: {lamp_distance: 0.4, lamp_density: 0.3, activity: 0.3}
+    accessibility: {pedestrian_infrastructure: 0.3, surface: 0.25, steps: 0.25, kerbs: 0.1, crossing_type: 0.1, slope: 0}
+    road_safety: {traffic_exposure: 0.4, maxspeed: 0.25, lanes: 0.15, crossing_type: 0.2}
+    comfort: {trees: 0.7, parks: 0.3}

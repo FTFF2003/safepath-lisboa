@@ -1,0 +1,31 @@
+id,name,parish,flag,road_class_context,length_m,mean_distance_to_cml_lamp_m,lat,lon
+1,Praça do Império,Belém,weak,,55,22.6,38.696945,-9.207234
+2,Travessa Sargento Abílio,Benfica,lit,residential,46,10.6,38.742471,-9.200493
+3,Calçada da Picheleira,Beato,lit,residential,54,6.4,38.73847,-9.119157
+4,Rua João do Outeiro,Santa Maria Maior,weak,residential,66,26.9,38.716085,-9.134865
+5,Rua Cidade de Porto Alexandre,Olivais,lit,residential,55,7.0,38.76538,-9.116731
+6,Rua Clube Atlético e Recreativo do Caramão,Ajuda,lit,residential,198,12.4,38.71156,-9.205458
+7,Rua Mário de Azevedo Gomes,São Domingos de Benfica,weak,,53,31.4,38.748083,-9.177142
+8,Rua 9,Penha de França,weak,,52,71.2,38.729631,-9.12192
+9,Praça da Armada,Estrela,lit,residential,94,11.4,38.704916,-9.170633
+10,Avenida do Santo Condestável,Marvila,lit,secondary,212,10.5,38.741044,-9.117026
+11,Rua Doutor Estêvão de Vasconcelos,Marvila,weak,,65,36.6,38.745239,-9.099777
+12,Impasse à Rua Marciano Henriques da Silva,Avenidas Novas,weak,residential,80,41.9,38.743418,-9.152395
+13,Rua Leite de Vasconcelos,São Vicente,lit,residential,179,10.0,38.717765,-9.123796
+14,Cais da Ribeira das Naus,Misericórdia,weak,,47,73.8,38.705086,-9.142397
+15,Rua Luís Pastor de Macedo,Lumiar,lit,residential,61,12.4,38.768371,-9.155815
+16,Rua Wanda Ramos,Areeiro,weak,residential,48,21.5,38.740676,-9.125622
+17,Rua B à Azinhaga da Torre do Fato,Carnide,weak,service,66,27.3,38.768743,-9.177076
+18,Rua E,Olivais,weak,service,42,166.5,38.784225,-9.131497
+19,Rua do Barão de Monte Pedral,São Vicente,weak,residential,340,26.9,38.722025,-9.121889
+20,Pista da Cordoaria,Ajuda,weak,unclassified,89,100.3,38.718989,-9.207588
+21,Travessa do Maldonado,Arroios,lit,residential,82,6.7,38.721316,-9.134267
+22,Rua Norte Proposta,Santa Clara,weak,unclassified,58,25.6,38.78665,-9.148629
+23,Avenida das Descobertas,Belém,lit,primary,69,11.5,38.710354,-9.214991
+24,Estrada da Circunvalação;Rua Gonçalves Zarco,Benfica,weak,tertiary,103,69.1,38.742116,-9.205539
+25,Rua da Guiné,Arroios,weak,residential,59,57.4,38.727091,-9.133392
+26,Impasse ao Campo Grande,Alvalade,weak,service,43,24.5,38.755958,-9.151298
+27,Pátio do Ferreira,Santo António,weak,service,43,32.8,38.719615,-9.154667
+28,Pista Pedreira Preta,Alcântara,weak,unclassified,614,83.5,38.725229,-9.189575
+29,Rua Silveira Peixoto,Beato,weak,residential,44,26.7,38.736899,-9.122472
+30,Rua 47,Estrela,weak,,83,88.8,38.714365,-9.17105

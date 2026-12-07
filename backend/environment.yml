@@ -1,0 +1,28 @@
+# SafePath test application — conda environment.
+# conda-forge only. Do not add pip packages for geospatial libraries.
+name: safepath
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  # geospatial
+  - osmnx>=2.0
+  - networkx>=3.2
+  - geopandas>=1.0
+  - shapely>=2.0
+  - pyogrio
+  - pyproj
+  # numerics
+  - numpy
+  - pandas
+  - scipy
+  - openpyxl   # read and write .xlsx (manual validation samples)
+  # api
+  - fastapi
+  - uvicorn
+  - pydantic>=2
+  - pyyaml
+  # tests
+  - pytest
+  - httpx

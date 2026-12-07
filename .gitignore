@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+# Data are not versioned: per profile in data/<profile>/, user-supplied shared files in data/shared/.
+# Regenerate with the scripts (see README).
+data/*
+!data/.gitkeep
+
+# Presentation videos and their build files (brag-slim): kept out of the repository
+brag-output/

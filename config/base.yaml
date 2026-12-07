@@ -1,0 +1,512 @@
+# SafePath — shared configuration (all profiles).
+# A profile (profiles/<name>.yaml, chosen with SAFEPATH_PROFILE, default 'lisboa') adds the study area and
+# may override any value here. '{profile}' in a string is replaced by the profile name, so each profile keeps
+# its own data in data/<profile>/ and its own reports in documentation/<profile>/.
+# Paths are relative to the project root.
+# Weights and routing parameters are illustrative starting values, NOT validated constants.
+
+# Official administrative boundaries: CAOP 2025 (DGT, CC BY 4.0), Portugal mainland, downloaded once
+# into data/shared/caop/ (https://dados.gov.pt, "Carta Administrativa Oficial de Portugal - CAOP2025 (Continente)").
+boundaries:
+  version: "CAOP 2025"
+  caop_zip: "data/shared/caop/CAOP_Continente_2025-gpkg.zip"
+  caop_gpkg: "data/shared/caop/extracted/Continente_CAOP2025.gpkg"
+  municipalities_layer: "cont_municipios"
+  parishes_layer: "cont_freguesias"
+
+crs:
+  projected: "EPSG:3763"   # ETRS89 / Portugal TM06 — all lengths and distances
+  geographic: "EPSG:4326"  # WGS84 — geometries returned to the map
+
+network:
+  network_type: "walk"
+  graph_file: "data/{profile}/networks/pilot_walk.graphml"
+  boundary_file: "data/{profile}/processed/study_area.gpkg"
+  segments_file: "data/{profile}/processed/segments.gpkg"
+  features_file: "data/{profile}/processed/features.gpkg"
+  snap_max_distance_m: 50  # clicks farther than this from the network are rejected
+  # Remove trunk/primary/secondary/tertiary road tunnels without foot=yes|designated|permissive.
+  # OSM often omits foot=no on urban road tunnels (e.g. Túnel da Av. João XXI).
+  exclude_motor_tunnels: true
+  metadata_file: "data/{profile}/processed/network_metadata.json"
+  raw_graph_file: "data/{profile}/raw/pilot_walk_raw_unsimplified.graphml"
+  raw_features_file: "data/{profile}/raw/osm_features_raw.gpkg"
+  osmnx_cache_folder: "data/{profile}/raw/osmnx_cache"
+  validation:
+    zero_length_m: 0.01          # below this an edge counts as zero-length
+    max_realistic_length_m: 2000 # longer simplified edges are flagged
+    length_mismatch_share: 0.05  # projected vs great-circle length difference flagged above 5%
+    length_mismatch_min_m: 2     # ...and above 2 m
+
+# External datasets (Câmara Municipal de Lisboa). See documentation/data_sources.md.
+external:
+  clip_buffer_m: 100   # features kept within this distance of the study area (edge effects at the boundary)
+  # "Instalações de Iluminação Pública" (Lisboa Aberta). 2020 version in use; the 2016 version
+  # (iptotallisboaetrs89.zip) is kept in data/raw/cml/ for comparison only.
+  cml_lighting:
+    source_zip: "data/shared/cml/instalacoes-de-iluminacao-publica.zip"
+    extract_dir: "data/shared/cml/iluminacao_publica_2020"
+    # zip members are renamed by their first 3 characters (the original names are badly encoded)
+    member_prefixes: {"Bra": "braco", "Col": "coluna_suspensao", "IP_": "especial"}
+    assumed_crs: "EPSG:3763"   # no .prj in the zip; CRS verified against OSM street lamps
+    data_date: "2020-07-07"    # dataset update date on Lisboa Aberta (files inside dated 2020-01-10)
+    licence: "CC0-1.0"         # confirmed by the user on the Lisboa Aberta dataset page, 2026-11-17
+    licence_verified: true
+    previous_version_zip: "data/shared/cml/iptotallisboaetrs89.zip"
+  cml_trees:
+    item_id: "d2eb1eb1cfae400496bec1aeec4e25b2"
+    layer: 0
+    raw_dir: "data/{profile}/raw/cml/arvoredo"
+    page_size: 2000
+
+# Proxies and estimates (decided 2026-11-17). Every value derived from these is labelled
+# "proxy" or "estimated", never "observed".
+# (v0.3 Phase 3) Travel modes. Each mode has its own network and criteria (safepath_core.modes); the sections above
+# and below (scoring, weights, routing) are the walking mode's. overrides.<mode> is deep-merged over them for another
+# mode. The walking mode is the default; the cycling mode is added in Phase 4.
+modes:
+  default: walk
+  enabled: [walk]          # profiles with a cycling network enable "bike" (profiles/lisboa.yaml)
+  overrides:
+    # (v0.3 Phase 4) Cycling — NOT VALIDATED; illustrative weights (dimension weights renormalized over the
+    # dimensions with a score). Lighting has weight 0, as in the walking mode (not validated).
+    bike:
+      # (2026-11-29) slope weighs more than surface in Lisbon (was 30/30/20/20)
+      weights: {cycling_infrastructure: 30, road_safety: 25, slope: 30, surface: 15, perceived_safety: 0}
+      scoring:
+        variable_weights:
+          cycling_infrastructure: {cycle_infrastructure: 1}
+          road_safety: {traffic_exposure: 0.5, maxspeed: 0.35, lanes: 0.15}
+          slope: {directional_slope: 1, directional_slope_ebike: 0}   # e-bike slope only in the GIRA variant
+          surface: {riding_surface: 1}
+          perceived_safety: {lamp_distance: 0, lamp_density: 0}
+        # (GIRA, 2026-11-30) electric bicycle: the e-bike slope instead of the conventional one (columns *_ebike);
+        # used only by GIRA routes with "Elétrica" on. Illustrative, not validated.
+        experimental_variants:
+          lit: null
+          nightact: null
+          ebike: {slope: {directional_slope: 0, directional_slope_ebike: 1}}
+      routing:
+        max_detour_ratio: 1.3   # cyclists: shorter detour limit than walking (1.4)
+        # (2026-11-29, illustrative) λ 2 for cycling (walking keeps 1): in the diagnostic of 200 random trips the
+        # best-score route takes another corridor in 72% of them at λ 2 (46% at λ 1), median detour 1.08
+        lambda: 2
+
+# (v0.3 Phase 4) Cycling mode — NOT VALIDATED; all values are illustrative starting points.
+cycling:
+  network:
+    raw_graph_file: "data/{profile}/raw/bike_raw_unsimplified.graphml"
+    graph_file: "data/{profile}/networks/bike.graphml"
+    excluded_highways: [trunk, trunk_link, motorway, motorway_link]   # "vias rápidas" (plus motorroad=yes)
+    pedestrian_highways: [footway, pedestrian, path, track]          # only with bicycle access (or CML network)
+    bicycle_allowed: ["yes", designated, permissive, dismount]
+    cml_match_m: 8                # an edge is on a CML line if >= cml_match_share of it lies within this distance
+    cml_match_share: 0.5          #   and runs parallel to it (within cml_match_max_angle_deg)
+    cml_match_max_angle_deg: 30
+  scored_file: "data/{profile}/processed/scored_segments_bike.gpkg"
+  slopes_file: "data/{profile}/processed/edge_slopes_bike.csv"
+  cycling_file: "data/{profile}/processed/cycling.gpkg"
+  base_speed_kmh: 15             # travel time: base speed, reduced uphill and on rough surfaces
+  dismount_speed_kmh: 5          # bicycle=dismount: walking with the bicycle
+  dismount_cost_factor: 2        # and its cost in the best-score route is multiplied by this
+  min_speed_kmh: 4
+  uphill_speed_loss_per_pct: 0.08  # speed x (1 - 0.08 x uphill grade %): 3% -> 0.76, 6% -> 0.52, 8% -> 0.36
+  rough_surface_speed_factor: 0.75 # sett, cobblestone, calçada
+  unpaved_speed_factor: 0.8        # dirt, gravel, ground
+  # (GIRA) electric bicycle: assisted speed on the flat, smaller loss uphill, higher minimum (illustrative)
+  ebike_base_speed_kmh: 18
+  ebike_uphill_speed_loss_per_pct: 0.02
+  ebike_min_speed_kmh: 10
+  tram_rails_m: 3                # tram rails within this distance along >= tram_rails_min_share of the edge
+  tram_rails_min_share: 0.3
+  normalization:
+    # cycling infrastructure class -> score (CML and OSM combined; the best class found on the edge)
+    infrastructure:
+      segregated: 100            # physical track: OSM highway=cycleway, cycleway*=track; CML "Pista Ciclável"
+      shared_path: 85            # off-road path shared with pedestrians: CML "Percurso Ciclopedonal", "Trilho"
+      painted_lane: 75           # OSM cycleway*=lane; CML "Faixa Ciclável"
+      shared_calm: 55            # calm shared street: CML "30+Bici", "Zona de Coexistência"; living_street;
+                                 # OSM shared_lane; roads with maxspeed <= 30
+      shared_bus: 45             # OSM share_busway (bus lane open to bicycles)
+      residential_estimated: 40  # residential / service / living_street with no tagged speed limit (estimated)
+      traffic: 20                # road with traffic and nothing for bicycles (main roads; minor streets tagged > 30)
+      dismount: 30               # walking with the bicycle
+    calm_maxspeed_kmh: 30
+    # grade in the direction of travel (%): uphill penalized progressively, downhill only when steep
+    uphill_pct: [[0, 100], [3, 85], [6, 45], [8, 20], [12, 0]]
+    # (GIRA) electric assistance: climbing costs much less (illustrative)
+    uphill_pct_ebike: [[0, 100], [4, 95], [8, 75], [12, 45], [16, 15], [20, 0]]
+    downhill_pct: [[0, 100], [6, 100], [8, 80], [12, 40], [20, 0]]
+    surface:
+      asphalt: 100
+      concrete: 100
+      "concrete:plates": 90
+      paved: 90
+      paving_stones: 70
+      compacted: 65
+      fine_gravel: 60
+      sett: 20                   # paralelepípedo
+      cobblestone: 20
+      unhewn_cobblestone: 15
+      gravel: 45
+      dirt: 45                   # terra batida: medium penalty
+      earth: 45
+      ground: 45
+      unpaved: 45
+      grass: 30
+      sand: 20
+      mud: 10
+    tram_rails_score: 15         # tram rails within tram_rails_m: the surface score is capped at this
+
+# (v0.3, GIRA, decisions 2026-11-30) Lisbon's public bike-sharing (EMEL "Estações GIRA", CC BY-SA 4.0, locations
+# only: confirm bikes and free docks in the GIRA app). A GIRA trip = walk to a station, ride, walk from a station.
+# Illustrative and not validated.
+gira:
+  # Stations from OpenStreetMap (amenity=bicycle_rental + network=Gira), ODbL; decision 2026-12-01. The EMEL open-data
+  # file (CC BY-SA 4.0) had 150 of about 203 stations: it is used only as a check by scripts/fetch_gira_stations.py
+  # --check-emel (counts, nothing copied).
+  raw_dir: "data/{profile}/raw/osm_gira"
+  stations_file: "data/{profile}/processed/gira_stations.gpkg"
+  attribution: "Estações GIRA: © contribuidores do OpenStreetMap (ODbL)"
+  # Stations checked as out of service: left out of the routes, shown on the stations layer in another colour.
+  disabled_stations: []
+  candidates: 4            # stations tried near the origin and near the destination
+  max_walk_m: 800          # walking distance to a station, at most
+  walk_factor: 2           # a walking minute weighs as two cycling minutes in the choice of stations
+  pickup_min: 1            # taking the bicycle out of the dock
+  return_min: 1            # returning it
+  min_saving_min: 3        # GIRA is worth it only if it saves at least 3 min
+  min_saving_share: 0.15   #   AND at least 15% of the walking time (both conditions)
+  electric_default: true   # the GIRA card starts on "Elétrica"
+  open_from: "06:00"       # stations closed from 02:00 to 06:00
+  open_until: "02:00"
+
+# (v0.3 Phase 2) Longitudinal slopes from the DGT LiDAR 2024 terrain model (MDT 2 m, CC BY 4.0), computed by
+# scripts/calculate_slopes.py into output_file and attached to the edges by (u, v, key). Enabled per profile.
+slopes:
+  enabled: false
+  terrain_dir: "data/{profile}/raw/dgt_lidar/mdt_2m"
+  output_file: "data/{profile}/processed/edge_slopes.csv"
+  short_edge_baseline_m: 10   # edges shorter than this: grade over this baseline centred on the edge
+  window_m: 10                # steepest window reported as grade_max10_pct
+  sample_step_m: 1
+
+proxies:
+  # Activity nearby: commercial activity only. shop=* minus excluded values, plus these amenities.
+  activity_amenities: [restaurant, cafe, fast_food, bar, pub, ice_cream, food_court, pharmacy, bank]
+  activity_exclude_shops: [vacant]
+  # CML tree inventory: only OCUPACAO == "Árvore" counts as a live tree (shade proxy).
+estimation:
+  # Road segment has a separately mapped sidewalk (estimated) if at least this share of its length
+  # lies within this distance of a footway=sidewalk line.
+  sidewalk_inference_buffer_m: 15
+  sidewalk_inference_min_share: 0.5
+  # (decision 2026-11-17, replaces the Phase 4 penalty) A carriageway with an inferred parallel sidewalk
+  # takes the accessibility and road-safety scores of that sidewalk, labelled estimated, so a route's
+  # score does not change only because OSM draws the sidewalk as a separate line.
+  carriageway_inherits_sidewalk_scores: true
+  # Dimensions inherited (decision 2026-11-17: extended to perceived safety and comfort, because lamps and
+  # trees stand on the sidewalks and the road centreline scores worse only because of geometry).
+  inherited_dimensions: [accessibility, road_safety, perceived_safety, comfort]
+  # Missing maxspeed: median observed maxspeed of the same highway class in the pilot area;
+  # if a class has no observation, the Portuguese general urban limit.
+  maxspeed_fallback_kmh: 50
+  # (decision 2026-11-18) The separate sidewalk must also run roughly parallel to the road: among the points
+  # every sample_step_m along the road that have a footway=sidewalk within the buffer, at least
+  # sidewalk_inference_min_share must have one within this angle. Removes sidewalks of side streets, squares
+  # and quays. null = v0.1 rule (the areeiro profile keeps it, so v0.1 stays reproducible).
+  sidewalk_inference_max_angle_deg: 30
+  # (decision 2026-11-26) Experimental night activity (variant nightact; not in the default score):
+  # these categories count unless their OSM opening_hours say closed at the cutoff on weekdays; other activity
+  # points count only if their opening_hours say open then.
+  night_activity:
+    enabled: true
+    categories: [bar, pub, restaurant, fast_food, food_court]
+    cutoff: "22:00"
+
+# Data audit (Phase 2). Thresholds are starting values chosen for this test application.
+audit:
+  report_file: "documentation/{profile}/data_audit.md"
+  summary_file: "data/{profile}/processed/audit_summary.json"
+  usable_min_share: 0.5   # variable usable if >= 50% of applicable network length has a value
+  limited_min_share: 0.2  # 20-50% limited; below 20% insufficient
+  grid_cell_m: 250        # grid for spatial spread of point features
+  proximity_m: 25         # network length within this distance of a feature counts as "near"
+
+walking_speed_kmh: 4.8
+
+# Default dimension weights. Renormalized to sum to 1 at runtime; 0 removes a dimension.
+weights:
+  perceived_safety: 0.35
+  accessibility: 0.30
+  road_safety: 0.20
+  comfort: 0.15
+
+scoring:
+  completeness_threshold: 0.5  # below this, route score -> "Insufficient data for a reliable assessment"
+  neutral_score: 50            # used in the cost function for segments with insufficient data
+  scored_file: "data/{profile}/processed/scored_segments.gpkg"
+  # Normalization of every variable to 0-100 (higher = better). Piecewise-linear breakpoints are
+  # [raw value, score] pairs; categorical maps give a score per OSM value. A value not listed is
+  # treated as unknown (missing), never as 0. All values are starting assumptions, documented in
+  # documentation/methodology.md.
+  normalization:
+    # Lighting breakpoints were recalibrated on 2026-11-17 after the first run saturated (61% of the
+    # length scored 100 on distance with [10 m -> 100, 40 m -> 0]; 90% on density with 4/100 m -> 100).
+    # Pilot distribution: mean distance to nearest lamp p10 4.9 m, median 9.0 m, p90 16.5 m;
+    # lamps within 20 m per 100 m p10 5, median 13, p90 25. Starting values, tested in Phase 6.
+    # (v0.3 Phase 2) Slope: unsigned mean grade of the segment (%) -> score. DL 163/2006, Anexo: 4.7.5 "Inferior a 5%
+    # na direcção do percurso" (accessible path) -> 100 below 5%; 4.7.6 grades >= 5% are ramps (secção 2.5): 2.5.1
+    # allows 6% (desnível <= 0.6 m, projecção <= 10 m) and 8% (<= 0.4 m, <= 5 m); 2.5.2 allows 10% and 12% only in
+    # alterations of existing buildings, over <= 2 m and <= 0.83 m. A street segment is far longer than those ramps,
+    # so scores fall fast above 5%: 6% -> 70, 8% -> 40, 12% and steeper -> 0 (the intermediate scores are a choice).
+    slope_grade_pct: [[0, 100], [5, 100], [6, 70], [8, 40], [12, 0]]
+    lamp_distance_m: [[5, 100], [30, 0]]           # mean distance from points along the segment to the nearest lamp
+    lamp_density_per_100m: [[0, 0], [12, 100]]     # lamps within lamp_search_m (both sides) per 100 m of segment
+    lamp_search_m: 20
+    sample_step_m: 10                              # spacing of sample points along segments
+    min_density_length_m: 20                       # density denominator floor for very short segments
+    # Activity (decision 2026-11-17): count of commercial POIs within activity_search_m of the segment
+    # (no longer per 100 m), so a quiet residential street still sees shops round the corner.
+    # The score is rescaled to [activity_min_score, 100]: no shops -> activity_min_score, so absence
+    # lowers perceived safety without zeroing the variable (a clamp would flatten 0-4 shops to the minimum).
+    activity_count: [[0, 0], [15, 100]]
+    activity_search_m: 75
+    activity_min_score: 30
+    trees_per_100m: [[0, 0], [5, 100]]             # live CML trees within tree_search_m per 100 m
+    tree_search_m: 15
+    park_share: [[0, 0], [1, 100]]                 # share of segment length inside or within park_search_m of a park
+    park_search_m: 10
+    maxspeed_kmh: [[20, 100], [30, 80], [40, 55], [50, 35], [60, 15], [70, 0]]
+    lanes: [[1, 100], [2, 70], [3, 40], [4, 15]]
+    road_adjacency_m: 15                           # a footway within this distance of a road is "along" that road
+    surface:
+      asphalt: 100
+      concrete: 100
+      "concrete:plates": 95
+      "concrete:tiles": 95       # same as paving_stones (decision 2026-11-17)
+      paving_stones: 95
+      tiles: 85
+      paved: 85
+      sett: 65
+      wood: 70
+      metal: 70
+      compacted: 60
+      fine_gravel: 50
+      cobblestone: 40
+      unhewn_cobblestone: 35
+      gravel: 30
+      pebblestone: 30
+      unpaved: 25
+      ground: 15
+      dirt: 15
+      earth: 15
+      grass: 10
+      sand: 10
+      mud: 5
+    kerb:
+      flush: 100
+      lowered: 90
+      rolled: 60
+      raised: 10
+    crossing_accessibility:
+      traffic_signals: 100
+      uncontrolled: 80
+      marked: 80
+      zebra: 80
+      unmarked: 40
+      "no": 0
+    crossing_road_safety:
+      traffic_signals: 100
+      uncontrolled: 70
+      marked: 70
+      zebra: 70
+      unmarked: 30
+      "no": 0
+    # Exposure to motor traffic by road class (walking on, or next to, a road of this class).
+    road_class:
+      living_street: 80
+      pedestrian: 100
+      service: 70
+      residential: 60
+      unclassified: 55
+      road: 50
+      busway: 40
+      tertiary: 40
+      secondary: 30
+      primary: 15
+      trunk: 5
+      motorway: 0
+    # Pedestrian infrastructure (accessibility).
+    pedestrian_way: 100            # footway, path, pedestrian, corridor, cycleway with foot access, track
+    living_street_way: 70          # shared surface
+    road_with_sidewalk_tag: 85     # road segment tagged sidewalk=both|left|right|yes, no separate sidewalk found
+    road_without_sidewalk_tag: 10  # road segment tagged sidewalk=no|none
+    road_with_parallel_sidewalk: 20  # road segment with a separately mapped sidewalk within road_adjacency_m (carriageway)
+    # Road safety of walking on/along roads.
+    footway_along_road_base: 60    # footway along a road: base + share * road_class score
+    footway_along_road_share: 0.4
+    road_with_parallel_sidewalk_factor: 0.5  # carriageway segment with a separate sidewalk: class score x factor
+  # Day/night (decision 2026-11-17). By day the listed variables are left out (treated as not
+  # applicable) and their weight is redistributed over the remaining variables of the dimension.
+  default_period: "night"
+  # (decision 2026-11-26, after two manual checks; methodology section 14) Map indicator, not a score. The only
+  # category marked is "sem candeeiros públicos próximos": mean distance to the nearest CML lamp above far_threshold_m.
+  # Replaces the "weak lighting" indicator of 2026-11-18 (20 m) and its class rule (20/40 m), which did not validate.
+  lamp_distance_indicator:
+    name: "distância à iluminação pública (inventário CML 2020)"
+    category: "sem candeeiros públicos próximos"
+    far_threshold_m: 60
+    mask_trusted_distance_m: 20   # lighting mask: inventory lamps this close on average -> lighting data kept
+    # Third check (2026-11-26) inconclusive, no difference between distance strata (methodology, section 15): the
+    # category is withdrawn from the map and the indicator only describes the data.
+    status: "não validado"
+    show_category: false
+  # Paths in parks, gardens and woodland (OSM green areas) vs streets; share of length inside a green area.
+  green_min_share: 0.5
+  # Inventories (CML lighting and trees) valid only inside this area; outside, unavailable (not zero).
+  # null = everywhere; "study_area" = the profile's study area (set for lisboa, the municipality).
+  inventory_coverage: null
+  periods:
+    night: {exclude_variables: []}
+    day: {exclude_variables: [lamp_distance, lamp_density]}
+  # Weights of variables inside each dimension (renormalized over the variables available on a segment).
+  variable_weights:
+    # (decision 2026-11-26) Lighting has weight 0 by default, day and night: three manual checks (90 streets) found
+    # that the distance to the CML lamps does not distinguish dark from lit sidewalks (methodology, section 15).
+    # A variable with weight 0 is not used and does not count in completeness. Perceived safety = activity (proxy).
+    perceived_safety: {lamp_distance: 0, lamp_density: 0, activity: 1}
+    # slope (v0.3): weight configurable; 0 = not used (it then does not count in completeness either)
+    accessibility: {pedestrian_infrastructure: 0.3, surface: 0.25, steps: 0.25, kerbs: 0.1, crossing_type: 0.1, slope: 0.25}
+    road_safety: {traffic_exposure: 0.4, maxspeed: 0.25, lanes: 0.15, crossing_type: 0.2}
+    comfort: {trees: 0.7, parks: 0.3}
+  # Experimental variants, not validated and not used by the app; columns *_<name>, routing period night_<name>.
+  experimental_variants:
+    # the v0.1 lighting weights (sensitivity analysis only)
+    lit: {perceived_safety: {lamp_distance: 0.4, lamp_density: 0.3, activity: 0.3}}
+    # night activity instead of the current activity (decision 2026-11-26; proxies.night_activity)
+    nightact: {perceived_safety: {activity: 0, activity_night: 1}}
+
+routing:
+  lambda: 1.0                  # C_e = L_e * (1 + lambda * (1 - S_e/100)); starting value, to be tested in Phase 6
+  max_detour_ratio: 1.4        # max length relative to the shortest route
+  max_overlap_share: 0.8       # above this, two routes are reported as effectively the same
+  # Overlap is measured by geometry, not by shared edges: share of a route's length lying within
+  # overlap_buffer_m of the other route. Needed because sidewalks are often mapped as separate
+  # footways parallel to the street, so parallel routes share no edges.
+  overlap_method: "geometry_buffer"
+  overlap_buffer_m: 15
+  steps_penalty_factor: 5.0    # length multiplier for highway=steps when step-free is off; starting value
+  # The best-score route is presented as an alternative only if its overall score is at least this much
+  # above the shortest route's; below that the interface reports it as the same as the shortest (decision 2026-11-17).
+  min_alternative_gain: 2
+  alternative_edge_penalty: 1.5
+
+# Phase 6. Sensitivity analysis: random origin-destination pairs x lambda x weight sets.
+sensitivity:
+  pairs: 200
+  seed: 42
+  min_distance_m: 500        # straight-line distance between origin and destination
+  edge_margin_m: 30          # pairs are network nodes at least this far inside the study area
+  lambdas: [0.5, 1, 2, 4]
+  periods: [night, day]      # day is run with the default weight set only
+  weight_sets:
+    default:        {perceived_safety: 35, accessibility: 30, road_safety: 20, comfort: 15}
+    equal:          {perceived_safety: 25, accessibility: 25, road_safety: 25, comfort: 25}
+    safety_first:   {perceived_safety: 60, accessibility: 15, road_safety: 15, comfort: 10}
+    access_first:   {perceived_safety: 15, accessibility: 60, road_safety: 15, comfort: 10}
+    road_first:     {perceived_safety: 15, accessibility: 15, road_safety: 60, comfort: 10}
+    no_comfort:     {perceived_safety: 40, accessibility: 35, road_safety: 25, comfort: 0}
+  output_csv: "data/{profile}/processed/sensitivity.csv"
+  summary_file: "documentation/{profile}/sensitivity_summary.md"
+
+# v0.2 Phase 5 (prepared 2026-11-26; runs after the third lighting check). Per-parish sensitivity: local pairs in
+# each parish, default weights, lambda 1 and 2, in two versions of perceived safety: with the CML lighting variables
+# (night scoring) and without them (day scoring, which leaves the lighting variables out). Includes the correlation
+# between data completeness and score gain by parish (decision of 2026-11-18).
+parish_sensitivity:
+  pairs_per_parish: 100
+  min_distance_m: 500
+  max_distance_m: 2000
+  lambdas: [1, 2]
+  weight_set: default
+  seed: 42
+  # main result: default scoring without lighting (night); sensitivity: experimental variant with lighting
+  lighting_variants: {sem_iluminacao: night, com_iluminacao: night_lit}
+  output_csv: "data/{profile}/processed/parish_sensitivity.csv"
+  summary_file: "documentation/{profile}/parish_sensitivity_summary.md"
+
+# Phase 6. Perception survey export: shortest vs best-score route, labelled A/B in random order.
+survey:
+  pairs: 12                  # target number of pairs to export (fewer are exported if not found; the script says so)
+  candidate_pairs: 1000      # random pairs examined at most to find them
+  seed: 7                    # pair sampling and A/B order
+  min_distance_m: 500
+  period: "night"
+  # Selection criteria (decision 2026-11-17): routes must follow clearly different streets and differ in score.
+  max_mutual_overlap: 0.6    # keep a pair only if the mutual geometric overlap (overlap_buffer_m) is below this
+  min_overall_gain: 3        # best-score route must score at least this much above the shortest route
+  selection_lambda: 2        # lambda used to build the best-score route for the survey only; the app keeps routing.lambda
+  max_overlap_between_pairs: 0.8   # skip a pair whose best-score route overlaps this much with an already chosen one
+                                   # (avoids asking the same question twice, e.g. the same trip in both directions)
+  output_dir: "data/{profile}/processed/survey"
+
+api:
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"
+  segments_min_zoom: 15        # segments are served by bounding box from this zoom; below it, the city view
+  segments_max_features: 20000 # a bounding-box request returning more segments is refused (zoom in)
+  segments_full_max: 30000     # the whole network without a bounding box only up to this many segments
+
+basemap:
+  provider: "normal"  # theme shown first (2026-11-29: Normal); the interface lets the user switch between themes
+  providers:
+    # OpenFreeMap (https://openfreemap.org/tos/, checked 2026-11-17): free, no key or registration,
+    # no limit on map views; no SLA ("may discontinue it at any time"); automated data collection
+    # prohibited (automated UI tests must block tile requests). Vector styles; glyphs, sprites and
+    # tiles all from tiles.openfreemap.org. Attribution is added by the style (OpenFreeMap,
+    # © OpenMapTiles, data from OpenStreetMap).
+    light:
+      label: "Light"
+      type: "style"
+      style_url: "https://tiles.openfreemap.org/styles/positron"   # light grey, keeps score colours readable
+      attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap"
+      max_zoom: 20
+    normal:
+      label: "Normal"
+      type: "style"
+      style_url: "https://tiles.openfreemap.org/styles/liberty"    # navigation-app look
+      attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap"
+      max_zoom: 20
+    # DGT "Ortofotos 25 cm - Portugal Continental - 2025" (checked 2026-11-17): WMS
+    # https://geo.dgterritorio.gov.pt/wms/ortos2025, layer Ortos2025-RGB, EPSG:3857 supported,
+    # capabilities "Fees: no conditions apply", "AccessConstraints: None"; licence CC BY 4.0 on
+    # dados.gov.pt (https://dados.gov.pt/datasets/ortofotos-25-cm-portugal-continental-2025);
+    # aerial photography, GSD 0.25 m, High-Value Dataset under Regulation (EU) 2023/138.
+    # Coverage of Areeiro confirmed with one GetMap request.
+    satellite:
+      label: "Satellite"
+      type: "raster"
+      tile_url: "https://geo.dgterritorio.gov.pt/wms/ortos2025?service=WMS&version=1.3.0&request=GetMap&layers=Ortos2025-RGB&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/jpeg"
+      attribution: "Ortofotos 2025 © Direção-Geral do Território (DGT), CC BY 4.0"
+      max_zoom: 19
+      outline_overlays: true   # draw segments and routes with a casing so they read on imagery
+      # (2026-11-29) hybrid map: the label layers of the OpenFreeMap "liberty" style over the orthophotos (street,
+      # neighbourhood and place names, main points of interest, transit, water), restyled as white text with a dark
+      # halo; no polygons or lines of the vector map. Same OpenFreeMap terms as the other themes.
+      labels_style_url: "https://tiles.openfreemap.org/styles/liberty"
+      labels_attribution: "Etiquetas: OpenFreeMap © OpenMapTiles Data from OpenStreetMap"
+      labels_layers: [highway-name-major, highway-name-minor, highway-name-path, label_other, label_village,
+                      label_town, label_city, label_city_capital, poi_r1, poi_r7, poi_transit, airport,
+                      water_name_point_label, water_name_line_label, waterway_line_label]
+    # OSM standard tiles (https://operations.osmfoundation.org/policies/tiles/, checked 2026-11-17):
+    # interactive viewing by a human only; attribution visible; default browser Referer.
+    # Prohibited: bulk/offline download, pre-seeding, headless bots that pan/zoom. Not in the selector.
+    osm:
+      label: "OSM"
+      type: "raster"
+      tile_url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+      attribution: "© OpenStreetMap contributors"
+      max_zoom: 19
+      selectable: false

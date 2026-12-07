@@ -1,0 +1,87 @@
+# Profile 'lisboa' — the whole municipality of Lisbon (v0.2). Default profile.
+# Boundary: official CAOP 2025 municipality polygon; parishes from CAOP (24). Overrides config/base.yaml.
+
+study_area:
+  place_name: "Lisboa, Portugal"
+  source: "caop_municipality"
+  caop_municipality: "Lisboa"
+  # Used only if the CAOP polygon is unavailable; approximate centre of Lisbon (Praça Marquês de Pombal).
+  fallback_center:
+    lat: 38.7253
+    lon: -9.1500
+  fallback_radius_m: 6000
+  # The network and features are downloaded for the municipality plus this margin. CML data (lighting, trees)
+  # exist only inside the municipality: outside it those variables are unavailable, never low (decision 2026-11-18).
+  network_buffer_m: 300
+
+# (v0.3 Phase 5) walking (default) and cycling (not validated)
+modes:
+  enabled: [walk, bike]
+
+# (v0.3 Phase 2) slopes from the DGT LiDAR MDT 2 m (data/lisboa/raw/dgt_lidar/mdt_2m)
+slopes:
+  enabled: true
+
+scoring:
+  # (decision 2026-11-18) CML lighting and trees exist only inside the municipality: in the 300 m margin
+  # their variables are unavailable, not zero.
+  inventory_coverage: "study_area"
+
+network:
+  # (decision 2026-11-26) Ways closed to pedestrians in OSM are removed from the walking network
+  # (scripts/fetch_osm_restrictions.py, then scripts/refine_network.py).
+  pedestrian_exclusions:
+    enabled: true
+    manual:
+      - name: "Aeroporto da Portela"
+        highway: [secondary, secondary_link, primary_link]
+        reason: "airport access ramps with no pedestrian use (manual check of 2026-11-26, sample street 16)"
+      - name: "Pista Pedreira Preta"
+        highway: [unclassified]
+        reason: "track alongside the A5 motorway, no pedestrian use and no OSM restriction tag (second check, street 28)"
+      - name: "Estrada do Outeiro-Sul"
+        highway: [unclassified]
+        reason: "motorway road in Monsanto, no pedestrian use (user decision of 2026-11-26)"
+      - name: "Rotunda República da Colômbia"
+        highway: [secondary]
+        reason: "roundabout carriageway without pedestrian access; sidewalks mapped separately (third check, street 5)"
+# Kept after checking (user, 2026-11-26): Pista do Penedo (dirt track, foot=yes) and Pista Alto da Vinha (paved,
+# walkable), both alongside the A5 in Monsanto.
+
+# (decision 2026-11-26) Cemeteries close at night: their paths are left out of night routes and lighting is not
+# applicable there (second manual check: Rua 9 in Penha de França, Rua 47 in Estrela).
+night_closure:
+  enabled: true
+  osm_tags:
+    landuse: [cemetery]
+    amenity: [grave_yard]
+
+# (decision 2026-11-26) Areas where public lighting is not managed by the municipality: CML lighting is
+# unavailable there (not weak). OSM tags plus names checked manually.
+lighting_mask:
+  enabled: true
+  osm_tags:
+    landuse: [port, military, religious]
+    aeroway: [aerodrome]
+    military: true
+    amenity: [university, college, hospital, monastery]
+  manual_names: ["Tapada da Ajuda"]
+  # Not covered by any OSM polygon; identified in the manual check of 2026-11-26.
+  manual_areas:
+    - name: "Church grounds, Estrela (Rua 7A, Rua 13, Rua 4A, Rua F)"
+      lat: 38.7130
+      lon: -9.1714
+      radius_m: 150
+      reason: "inside church grounds (manual check 2026-11-26, sample street Rua 7A)"
+  manual_streets:
+    - name: "Rua da Cintura do Porto de Lisboa"
+      reason: "port road; lighting by the port authority, not in the CML inventory (manual check 2026-11-26)"
+
+# GIRA stations out of service (Ameixoeira and Alta de Lisboa), checked by the user in the GIRA app on 2026-12-01.
+# EMEL closed the Ameixoeira / Alta de Lisboa stations in October 2025 after vandalism (RTP, 2026). 564 (Rua Prof.
+# Manuel Valadares / Azinhaga da Cidade, Lumiar) was checked active in the app on 2026-12-01: not listed.
+gira:
+  disabled_stations:
+    - {ref: "565", name: "Rua A do Pual / Parque Oeste Alta de Lisboa", checked: "2026-12-01", note: "verificado na app GIRA"}
+    - {ref: "573", name: "Avenida Nuno Krus Abecassis / Rua Tito Morais", checked: "2026-12-01", note: "verificado na app GIRA"}
+    - {ref: "580", name: "Azinhaga da Cidade / Parque Estacionamento Ameixoeira", checked: "2026-12-01", note: "verificado na app GIRA"}

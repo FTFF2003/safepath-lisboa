@@ -1,0 +1,2271 @@
+{
+ "variants": {
+  "default_night_l1": {
+   "weights": "default",
+   "period": "night",
+   "lam": 1.0,
+   "step_free": false
+  },
+  "default_day_l1": {
+   "weights": "default",
+   "period": "day",
+   "lam": 1.0,
+   "step_free": false
+  },
+  "access_night_l2": {
+   "weights": "access_first",
+   "period": "night",
+   "lam": 2.0,
+   "step_free": false
+  },
+  "road_night_l1_stepfree": {
+   "weights": "road_first",
+   "period": "night",
+   "lam": 1.0,
+   "step_free": true
+  }
+ },
+ "note": "SafePath v0.1 regression fixture, Areeiro profile",
+ "pairs": [
+  {
+   "o_lat": 38.736334,
+   "o_lon": -9.138513,
+   "d_lat": 38.742014,
+   "d_lon": -9.141341,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1357.061482,
+      "overall": 73.255315,
+      "perceived_safety": 56.211262,
+      "accessibility": 93.391101,
+      "road_safety": 95.857114,
+      "comfort": 42.617469
+     },
+     "best_score": {
+      "length_m": 1357.619607,
+      "overall": 73.349179,
+      "perceived_safety": 55.844562,
+      "accessibility": 93.359839,
+      "road_safety": 95.755118,
+      "comfort": 44.297379
+     },
+     "most_accessible": {
+      "length_m": 1357.061482,
+      "overall": 73.255315,
+      "perceived_safety": 56.211262,
+      "accessibility": 93.391101,
+      "road_safety": 95.857114,
+      "comfort": 42.617469
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1357.061482,
+      "overall": 69.941378,
+      "perceived_safety": 46.74287,
+      "accessibility": 93.391101,
+      "road_safety": 95.857114,
+      "comfort": 42.617469
+     },
+     "best_score": {
+      "length_m": 1357.246261,
+      "overall": 69.994879,
+      "perceived_safety": 46.884416,
+      "accessibility": 93.361107,
+      "road_safety": 95.901721,
+      "comfort": 42.644382
+     },
+     "most_accessible": {
+      "length_m": 1357.061482,
+      "overall": 69.941378,
+      "perceived_safety": 46.74287,
+      "accessibility": 93.391101,
+      "road_safety": 95.857114,
+      "comfort": 42.617469
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1357.061482,
+      "overall": 83.106664,
+      "perceived_safety": 56.211262,
+      "accessibility": 93.391101,
+      "road_safety": 95.857114,
+      "comfort": 42.617469
+     },
+     "best_score": {
+      "length_m": 1357.619607,
+      "overall": 83.185593,
+      "perceived_safety": 55.844562,
+      "accessibility": 93.359839,
+      "road_safety": 95.755118,
+      "comfort": 44.297379
+     },
+     "most_accessible": {
+      "length_m": 1385.729812,
+      "overall": 84.17692,
+      "perceived_safety": 56.927175,
+      "accessibility": 94.958826,
+      "road_safety": 95.76459,
+      "comfort": 42.978599
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1357.061482,
+      "overall": 84.21637,
+      "perceived_safety": 56.211262,
+      "accessibility": 93.391101,
+      "road_safety": 95.857114,
+      "comfort": 42.617469
+     },
+     "best_score": {
+      "length_m": 1357.246261,
+      "overall": 84.26,
+      "perceived_safety": 56.335757,
+      "accessibility": 93.361107,
+      "road_safety": 95.901721,
+      "comfort": 42.644382
+     },
+     "most_accessible": {
+      "length_m": 1357.061482,
+      "overall": 84.21637,
+      "perceived_safety": 56.211262,
+      "accessibility": 93.391101,
+      "road_safety": 95.857114,
+      "comfort": 42.617469
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.741393,
+   "o_lon": -9.135298,
+   "d_lat": 38.736554,
+   "d_lon": -9.137961,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 845.019323,
+      "overall": 77.664539,
+      "perceived_safety": 68.345604,
+      "accessibility": 95.47909,
+      "road_safety": 94.26921,
+      "comfort": 41.640057
+     },
+     "best_score": {
+      "length_m": 851.202979,
+      "overall": 80.431684,
+      "perceived_safety": 67.009451,
+      "accessibility": 96.651516,
+      "road_safety": 96.833174,
+      "comfort": 57.441909
+     },
+     "most_accessible": {
+      "length_m": 845.363827,
+      "overall": 78.012442,
+      "perceived_safety": 68.40428,
+      "accessibility": 96.57724,
+      "road_safety": 94.271545,
+      "comfort": 41.623088
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 845.019323,
+      "overall": 79.754859,
+      "perceived_safety": 74.317947,
+      "accessibility": 95.47909,
+      "road_safety": 94.26921,
+      "comfort": 41.640057
+     },
+     "best_score": {
+      "length_m": 851.202979,
+      "overall": 82.376904,
+      "perceived_safety": 72.567221,
+      "accessibility": 96.651516,
+      "road_safety": 96.833174,
+      "comfort": 57.441909
+     },
+     "most_accessible": {
+      "length_m": 845.363827,
+      "overall": 80.172576,
+      "perceived_safety": 74.576091,
+      "accessibility": 96.57724,
+      "road_safety": 94.271545,
+      "comfort": 41.623088
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 845.019323,
+      "overall": 85.843682,
+      "perceived_safety": 68.345604,
+      "accessibility": 95.47909,
+      "road_safety": 94.26921,
+      "comfort": 41.640057
+     },
+     "best_score": {
+      "length_m": 851.202979,
+      "overall": 88.311495,
+      "perceived_safety": 67.009451,
+      "accessibility": 96.651516,
+      "road_safety": 96.833174,
+      "comfort": 57.441909
+     },
+     "most_accessible": {
+      "length_m": 845.363827,
+      "overall": 86.510026,
+      "perceived_safety": 68.40428,
+      "accessibility": 96.57724,
+      "road_safety": 94.271545,
+      "comfort": 41.623088
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 845.019323,
+      "overall": 85.299236,
+      "perceived_safety": 68.345604,
+      "accessibility": 95.47909,
+      "road_safety": 94.26921,
+      "comfort": 41.640057
+     },
+     "best_score": {
+      "length_m": 851.202979,
+      "overall": 88.393241,
+      "perceived_safety": 67.009451,
+      "accessibility": 96.651516,
+      "road_safety": 96.833174,
+      "comfort": 57.441909
+     },
+     "most_accessible": {
+      "length_m": 845.019323,
+      "overall": 85.299236,
+      "perceived_safety": 68.345604,
+      "accessibility": 95.47909,
+      "road_safety": 94.26921,
+      "comfort": 41.640057
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.742547,
+   "o_lon": -9.127906,
+   "d_lat": 38.744492,
+   "d_lon": -9.141124,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1483.274472,
+      "overall": 75.514644,
+      "perceived_safety": 78.323942,
+      "accessibility": 92.357466,
+      "road_safety": 73.466413,
+      "comfort": 38.004944
+     },
+     "best_score": {
+      "length_m": 1494.007434,
+      "overall": 79.328337,
+      "perceived_safety": 80.246586,
+      "accessibility": 91.646853,
+      "road_safety": 89.869569,
+      "comfort": 38.493749
+     },
+     "most_accessible": {
+      "length_m": 1485.148869,
+      "overall": 75.529184,
+      "perceived_safety": 78.321322,
+      "accessibility": 92.406817,
+      "road_safety": 73.505645,
+      "comfort": 37.956979
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1483.274472,
+      "overall": 77.327101,
+      "perceived_safety": 83.502392,
+      "accessibility": 92.357466,
+      "road_safety": 73.466413,
+      "comfort": 38.004944
+     },
+     "best_score": {
+      "length_m": 1494.007434,
+      "overall": 79.100142,
+      "perceived_safety": 79.594599,
+      "accessibility": 91.646853,
+      "road_safety": 89.869569,
+      "comfort": 38.493749
+     },
+     "most_accessible": {
+      "length_m": 1485.148869,
+      "overall": 77.326788,
+      "perceived_safety": 83.457335,
+      "accessibility": 92.406817,
+      "road_safety": 73.505645,
+      "comfort": 37.956979
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1483.274472,
+      "overall": 81.983527,
+      "perceived_safety": 78.323942,
+      "accessibility": 92.357466,
+      "road_safety": 73.466413,
+      "comfort": 38.004944
+     },
+     "best_score": {
+      "length_m": 1494.007434,
+      "overall": 84.35491,
+      "perceived_safety": 80.246586,
+      "accessibility": 91.646853,
+      "road_safety": 89.869569,
+      "comfort": 38.493749
+     },
+     "most_accessible": {
+      "length_m": 1492.469807,
+      "overall": 82.363648,
+      "perceived_safety": 78.017127,
+      "accessibility": 92.861468,
+      "road_safety": 73.570263,
+      "comfort": 39.086583
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1483.274472,
+      "overall": 73.482553,
+      "perceived_safety": 78.323942,
+      "accessibility": 92.357466,
+      "road_safety": 73.466413,
+      "comfort": 38.004944
+     },
+     "best_score": {
+      "length_m": 1494.007434,
+      "overall": 83.555132,
+      "perceived_safety": 80.246586,
+      "accessibility": 91.646853,
+      "road_safety": 89.869569,
+      "comfort": 38.493749
+     },
+     "most_accessible": {
+      "length_m": 1483.274472,
+      "overall": 73.482553,
+      "perceived_safety": 78.323942,
+      "accessibility": 92.357466,
+      "road_safety": 73.466413,
+      "comfort": 38.004944
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.740946,
+   "o_lon": -9.124734,
+   "d_lat": 38.740846,
+   "d_lon": -9.141243,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1845.38344,
+      "overall": 78.536975,
+      "perceived_safety": 76.670869,
+      "accessibility": 90.371285,
+      "road_safety": 82.525478,
+      "comfort": 53.904598
+     },
+     "best_score": {
+      "length_m": 1866.466122,
+      "overall": 80.835811,
+      "perceived_safety": 80.791911,
+      "accessibility": 92.521597,
+      "road_safety": 84.316472,
+      "comfort": 52.925787
+     },
+     "most_accessible": {
+      "length_m": 1866.434117,
+      "overall": 80.678357,
+      "perceived_safety": 80.587019,
+      "accessibility": 92.57339,
+      "road_safety": 84.313173,
+      "comfort": 52.254992
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1845.38344,
+      "overall": 75.08755,
+      "perceived_safety": 66.815368,
+      "accessibility": 90.371285,
+      "road_safety": 82.525478,
+      "comfort": 53.904598
+     },
+     "best_score": {
+      "length_m": 1865.965931,
+      "overall": 77.19523,
+      "perceived_safety": 70.392302,
+      "accessibility": 92.519802,
+      "road_safety": 84.304939,
+      "comfort": 52.939974
+     },
+     "most_accessible": {
+      "length_m": 1866.434117,
+      "overall": 77.010798,
+      "perceived_safety": 70.10828,
+      "accessibility": 92.57339,
+      "road_safety": 84.313173,
+      "comfort": 52.254992
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1845.38344,
+      "overall": 83.492683,
+      "perceived_safety": 76.670869,
+      "accessibility": 90.371285,
+      "road_safety": 82.525478,
+      "comfort": 53.904598
+     },
+     "best_score": {
+      "length_m": 1866.466122,
+      "overall": 85.571795,
+      "perceived_safety": 80.791911,
+      "accessibility": 92.521597,
+      "road_safety": 84.316472,
+      "comfort": 52.925787
+     },
+     "most_accessible": {
+      "length_m": 1899.451181,
+      "overall": 83.541044,
+      "perceived_safety": 77.876162,
+      "accessibility": 94.09169,
+      "road_safety": 67.862139,
+      "comfort": 52.252848
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1845.38344,
+      "overall": 79.96207,
+      "perceived_safety": 76.670869,
+      "accessibility": 90.371285,
+      "road_safety": 82.525478,
+      "comfort": 53.904598
+     },
+     "best_score": {
+      "length_m": 1865.957524,
+      "overall": 81.851282,
+      "perceived_safety": 80.64213,
+      "accessibility": 92.519818,
+      "road_safety": 84.304947,
+      "comfort": 52.940212
+     },
+     "most_accessible": {
+      "length_m": 1845.38344,
+      "overall": 79.96207,
+      "perceived_safety": 76.670869,
+      "accessibility": 90.371285,
+      "road_safety": 82.525478,
+      "comfort": 53.904598
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.741186,
+   "o_lon": -9.1359,
+   "d_lat": 38.738015,
+   "d_lon": -9.127923,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1056.88804,
+      "overall": 75.753368,
+      "perceived_safety": 74.812039,
+      "accessibility": 89.598965,
+      "road_safety": 85.793188,
+      "comfort": 36.872185
+     },
+     "best_score": {
+      "length_m": 1056.88804,
+      "overall": 75.753368,
+      "perceived_safety": 74.812039,
+      "accessibility": 89.598965,
+      "road_safety": 85.793188,
+      "comfort": 36.872185
+     },
+     "most_accessible": {
+      "length_m": 1056.88804,
+      "overall": 75.753368,
+      "perceived_safety": 74.812039,
+      "accessibility": 89.598965,
+      "road_safety": 85.793188,
+      "comfort": 36.872185
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1056.88804,
+      "overall": 74.768659,
+      "perceived_safety": 71.998583,
+      "accessibility": 89.598965,
+      "road_safety": 85.793188,
+      "comfort": 36.872185
+     },
+     "best_score": {
+      "length_m": 1056.88804,
+      "overall": 74.768659,
+      "perceived_safety": 71.998583,
+      "accessibility": 89.598965,
+      "road_safety": 85.793188,
+      "comfort": 36.872185
+     },
+     "most_accessible": {
+      "length_m": 1056.88804,
+      "overall": 74.768659,
+      "perceived_safety": 71.998583,
+      "accessibility": 89.598965,
+      "road_safety": 85.793188,
+      "comfort": 36.872185
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1056.88804,
+      "overall": 81.537382,
+      "perceived_safety": 74.812039,
+      "accessibility": 89.598965,
+      "road_safety": 85.793188,
+      "comfort": 36.872185
+     },
+     "best_score": {
+      "length_m": 1056.88804,
+      "overall": 81.537382,
+      "perceived_safety": 74.812039,
+      "accessibility": 89.598965,
+      "road_safety": 85.793188,
+      "comfort": 36.872185
+     },
+     "most_accessible": {
+      "length_m": 1066.21013,
+      "overall": 81.510917,
+      "perceived_safety": 74.723105,
+      "accessibility": 89.645549,
+      "road_safety": 85.734273,
+      "comfort": 36.549804
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1056.88804,
+      "overall": 79.824782,
+      "perceived_safety": 74.812039,
+      "accessibility": 89.598965,
+      "road_safety": 85.793188,
+      "comfort": 36.872185
+     },
+     "best_score": {
+      "length_m": 1056.88804,
+      "overall": 79.824782,
+      "perceived_safety": 74.812039,
+      "accessibility": 89.598965,
+      "road_safety": 85.793188,
+      "comfort": 36.872185
+     },
+     "most_accessible": {
+      "length_m": 1065.442031,
+      "overall": 79.787284,
+      "perceived_safety": 73.605607,
+      "accessibility": 89.577539,
+      "road_safety": 85.032902,
+      "comfort": 42.900709
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.743473,
+   "o_lon": -9.13542,
+   "d_lat": 38.743614,
+   "d_lon": -9.127106,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1017.300358,
+      "overall": 74.541589,
+      "perceived_safety": 69.912504,
+      "accessibility": 89.897752,
+      "road_safety": 83.523249,
+      "comfort": 42.654916
+     },
+     "best_score": {
+      "length_m": 1017.735034,
+      "overall": 74.66593,
+      "perceived_safety": 70.24422,
+      "accessibility": 89.964474,
+      "road_safety": 83.350276,
+      "comfort": 42.807041
+     },
+     "most_accessible": {
+      "length_m": 1039.57765,
+      "overall": 73.554001,
+      "perceived_safety": 70.729678,
+      "accessibility": 92.914314,
+      "road_safety": 67.209415,
+      "comfort": 49.882906
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1017.300358,
+      "overall": 73.546283,
+      "perceived_safety": 67.068771,
+      "accessibility": 89.897752,
+      "road_safety": 83.523249,
+      "comfort": 42.654916
+     },
+     "best_score": {
+      "length_m": 1017.300358,
+      "overall": 73.546283,
+      "perceived_safety": 67.068771,
+      "accessibility": 89.897752,
+      "road_safety": 83.523249,
+      "comfort": 42.654916
+     },
+     "most_accessible": {
+      "length_m": 1039.57765,
+      "overall": 73.080756,
+      "perceived_safety": 69.37755,
+      "accessibility": 92.914314,
+      "road_safety": 67.209415,
+      "comfort": 49.882906
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1017.300358,
+      "overall": 81.219506,
+      "perceived_safety": 69.912504,
+      "accessibility": 89.897752,
+      "road_safety": 83.523249,
+      "comfort": 42.654916
+     },
+     "best_score": {
+      "length_m": 1056.051897,
+      "overall": 84.226616,
+      "perceived_safety": 75.340049,
+      "accessibility": 92.862383,
+      "road_safety": 77.91355,
+      "comfort": 55.211462
+     },
+     "most_accessible": {
+      "length_m": 1039.57765,
+      "overall": 81.427743,
+      "perceived_safety": 70.729678,
+      "accessibility": 92.914314,
+      "road_safety": 67.209415,
+      "comfort": 49.882906
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1017.300358,
+      "overall": 78.35098,
+      "perceived_safety": 69.912504,
+      "accessibility": 89.897752,
+      "road_safety": 83.523249,
+      "comfort": 42.654916
+     },
+     "best_score": {
+      "length_m": 1017.300358,
+      "overall": 78.35098,
+      "perceived_safety": 69.912504,
+      "accessibility": 89.897752,
+      "road_safety": 83.523249,
+      "comfort": 42.654916
+     },
+     "most_accessible": {
+      "length_m": 1039.57765,
+      "overall": 69.860539,
+      "perceived_safety": 70.729678,
+      "accessibility": 92.914314,
+      "road_safety": 67.209415,
+      "comfort": 49.882906
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.742627,
+   "o_lon": -9.13332,
+   "d_lat": 38.743004,
+   "d_lon": -9.142394,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 970.591105,
+      "overall": 77.361347,
+      "perceived_safety": 78.420559,
+      "accessibility": 93.275373,
+      "road_safety": 72.42307,
+      "comfort": 49.646171
+     },
+     "best_score": {
+      "length_m": 988.503492,
+      "overall": 83.841207,
+      "perceived_safety": 81.878658,
+      "accessibility": 94.004425,
+      "road_safety": 94.627798,
+      "comfort": 53.711933
+     },
+     "most_accessible": {
+      "length_m": 970.591105,
+      "overall": 77.361347,
+      "perceived_safety": 78.420559,
+      "accessibility": 93.275373,
+      "road_safety": 72.42307,
+      "comfort": 49.646171
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 970.591105,
+      "overall": 81.417748,
+      "perceived_safety": 90.010276,
+      "accessibility": 93.275373,
+      "road_safety": 72.42307,
+      "comfort": 49.646171
+     },
+     "best_score": {
+      "length_m": 970.591105,
+      "overall": 81.417748,
+      "perceived_safety": 90.010276,
+      "accessibility": 93.275373,
+      "road_safety": 72.42307,
+      "comfort": 49.646171
+     },
+     "most_accessible": {
+      "length_m": 970.591105,
+      "overall": 81.417748,
+      "perceived_safety": 90.010276,
+      "accessibility": 93.275373,
+      "road_safety": 72.42307,
+      "comfort": 49.646171
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 970.591105,
+      "overall": 83.556385,
+      "perceived_safety": 78.420559,
+      "accessibility": 93.275373,
+      "road_safety": 72.42307,
+      "comfort": 49.646171
+     },
+     "best_score": {
+      "length_m": 988.503492,
+      "overall": 88.249817,
+      "perceived_safety": 81.878658,
+      "accessibility": 94.004425,
+      "road_safety": 94.627798,
+      "comfort": 53.711933
+     },
+     "most_accessible": {
+      "length_m": 970.591105,
+      "overall": 83.556385,
+      "perceived_safety": 78.420559,
+      "accessibility": 93.275373,
+      "road_safety": 72.42307,
+      "comfort": 49.646171
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 970.591105,
+      "overall": 74.172849,
+      "perceived_safety": 78.420559,
+      "accessibility": 93.275373,
+      "road_safety": 72.42307,
+      "comfort": 49.646171
+     },
+     "best_score": {
+      "length_m": 987.949827,
+      "overall": 88.481376,
+      "perceived_safety": 81.533391,
+      "accessibility": 94.004399,
+      "road_safety": 94.634045,
+      "comfort": 53.702805
+     },
+     "most_accessible": {
+      "length_m": 970.591105,
+      "overall": 74.172849,
+      "perceived_safety": 78.420559,
+      "accessibility": 93.275373,
+      "road_safety": 72.42307,
+      "comfort": 49.646171
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.739611,
+   "o_lon": -9.137528,
+   "d_lat": 38.740915,
+   "d_lon": -9.127863,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1147.232015,
+      "overall": 78.514997,
+      "perceived_safety": 79.320459,
+      "accessibility": 89.276382,
+      "road_safety": 80.680307,
+      "comfort": 52.225735
+     },
+     "best_score": {
+      "length_m": 1168.314697,
+      "overall": 82.187947,
+      "perceived_safety": 85.856305,
+      "accessibility": 92.731418,
+      "road_safety": 83.574843,
+      "comfort": 50.69231
+     },
+     "most_accessible": {
+      "length_m": 1167.806098,
+      "overall": 82.103694,
+      "perceived_safety": 85.619185,
+      "accessibility": 92.728667,
+      "road_safety": 83.556106,
+      "comfort": 50.714387
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1147.232015,
+      "overall": 79.515421,
+      "perceived_safety": 82.178815,
+      "accessibility": 89.276382,
+      "road_safety": 80.680307,
+      "comfort": 52.225735
+     },
+     "best_score": {
+      "length_m": 1167.814506,
+      "overall": 82.805091,
+      "perceived_safety": 87.623361,
+      "accessibility": 92.728639,
+      "road_safety": 83.556098,
+      "comfort": 50.714022
+     },
+     "most_accessible": {
+      "length_m": 1167.806098,
+      "overall": 82.762716,
+      "perceived_safety": 87.502105,
+      "accessibility": 92.728667,
+      "road_safety": 83.556106,
+      "comfort": 50.714387
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1147.232015,
+      "overall": 82.788518,
+      "perceived_safety": 79.320459,
+      "accessibility": 89.276382,
+      "road_safety": 80.680307,
+      "comfort": 52.225735
+     },
+     "best_score": {
+      "length_m": 1168.314697,
+      "overall": 86.122754,
+      "perceived_safety": 85.856305,
+      "accessibility": 92.731418,
+      "road_safety": 83.574843,
+      "comfort": 50.69231
+     },
+     "most_accessible": {
+      "length_m": 1167.806098,
+      "overall": 86.084932,
+      "perceived_safety": 85.619185,
+      "accessibility": 92.728667,
+      "road_safety": 83.556106,
+      "comfort": 50.714387
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1147.232015,
+      "overall": 78.920284,
+      "perceived_safety": 79.320459,
+      "accessibility": 89.276382,
+      "road_safety": 80.680307,
+      "comfort": 52.225735
+     },
+     "best_score": {
+      "length_m": 1167.806098,
+      "overall": 81.95728,
+      "perceived_safety": 85.619185,
+      "accessibility": 92.728667,
+      "road_safety": 83.556106,
+      "comfort": 50.714387
+     },
+     "most_accessible": {
+      "length_m": 1167.806098,
+      "overall": 81.95728,
+      "perceived_safety": 85.619185,
+      "accessibility": 92.728667,
+      "road_safety": 83.556106,
+      "comfort": 50.714387
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.74091,
+   "o_lon": -9.131053,
+   "d_lat": 38.739765,
+   "d_lon": -9.138706,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1172.201183,
+      "overall": 76.806676,
+      "perceived_safety": 76.350113,
+      "accessibility": 91.909498,
+      "road_safety": 86.857734,
+      "comfort": 34.264933
+     },
+     "best_score": {
+      "length_m": 1174.049615,
+      "overall": 79.646714,
+      "perceived_safety": 79.549357,
+      "accessibility": 92.113553,
+      "road_safety": 88.494824,
+      "comfort": 43.142718
+     },
+     "most_accessible": {
+      "length_m": 1174.049615,
+      "overall": 79.646714,
+      "perceived_safety": 79.549357,
+      "accessibility": 92.113553,
+      "road_safety": 88.494824,
+      "comfort": 43.142718
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1172.201183,
+      "overall": 79.645658,
+      "perceived_safety": 84.46149,
+      "accessibility": 91.909498,
+      "road_safety": 86.857734,
+      "comfort": 34.264933
+     },
+     "best_score": {
+      "length_m": 1172.201183,
+      "overall": 79.645658,
+      "perceived_safety": 84.46149,
+      "accessibility": 91.909498,
+      "road_safety": 86.857734,
+      "comfort": 34.264933
+     },
+     "most_accessible": {
+      "length_m": 1174.049615,
+      "overall": 79.301607,
+      "perceived_safety": 78.563338,
+      "accessibility": 92.113553,
+      "road_safety": 88.494824,
+      "comfort": 43.142718
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1172.201183,
+      "overall": 83.053369,
+      "perceived_safety": 76.350113,
+      "accessibility": 91.909498,
+      "road_safety": 86.857734,
+      "comfort": 34.264933
+     },
+     "best_score": {
+      "length_m": 1174.049615,
+      "overall": 84.789031,
+      "perceived_safety": 79.549357,
+      "accessibility": 92.113553,
+      "road_safety": 88.494824,
+      "comfort": 43.142718
+     },
+     "most_accessible": {
+      "length_m": 1174.049615,
+      "overall": 84.789031,
+      "perceived_safety": 79.549357,
+      "accessibility": 92.113553,
+      "road_safety": 88.494824,
+      "comfort": 43.142718
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1172.201183,
+      "overall": 80.780075,
+      "perceived_safety": 76.350113,
+      "accessibility": 91.909498,
+      "road_safety": 86.857734,
+      "comfort": 34.264933
+     },
+     "best_score": {
+      "length_m": 1174.049615,
+      "overall": 83.160603,
+      "perceived_safety": 79.549357,
+      "accessibility": 92.113553,
+      "road_safety": 88.494824,
+      "comfort": 43.142718
+     },
+     "most_accessible": {
+      "length_m": 1174.049615,
+      "overall": 83.160603,
+      "perceived_safety": 79.549357,
+      "accessibility": 92.113553,
+      "road_safety": 88.494824,
+      "comfort": 43.142718
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.738238,
+   "o_lon": -9.138927,
+   "d_lat": 38.738418,
+   "d_lon": -9.12909,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1092.198233,
+      "overall": 78.878838,
+      "perceived_safety": 73.959959,
+      "accessibility": 94.516863,
+      "road_safety": 84.481741,
+      "comfort": 51.609636
+     },
+     "best_score": {
+      "length_m": 1092.198233,
+      "overall": 78.878838,
+      "perceived_safety": 73.959959,
+      "accessibility": 94.516863,
+      "road_safety": 84.481741,
+      "comfort": 51.609636
+     },
+     "most_accessible": {
+      "length_m": 1092.998153,
+      "overall": 78.953323,
+      "perceived_safety": 74.078054,
+      "accessibility": 94.721515,
+      "road_safety": 84.033043,
+      "comfort": 52.019609
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1092.198233,
+      "overall": 76.057212,
+      "perceived_safety": 65.89817,
+      "accessibility": 94.516863,
+      "road_safety": 84.481741,
+      "comfort": 51.609636
+     },
+     "best_score": {
+      "length_m": 1092.998153,
+      "overall": 76.160417,
+      "perceived_safety": 66.098322,
+      "accessibility": 94.721515,
+      "road_safety": 84.033043,
+      "comfort": 52.019609
+     },
+     "most_accessible": {
+      "length_m": 1092.998153,
+      "overall": 76.160417,
+      "perceived_safety": 66.098322,
+      "accessibility": 94.721515,
+      "road_safety": 84.033043,
+      "comfort": 52.019609
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1092.198233,
+      "overall": 85.637336,
+      "perceived_safety": 73.959959,
+      "accessibility": 94.516863,
+      "road_safety": 84.481741,
+      "comfort": 51.609636
+     },
+     "best_score": {
+      "length_m": 1092.998153,
+      "overall": 85.751534,
+      "perceived_safety": 74.078054,
+      "accessibility": 94.721515,
+      "road_safety": 84.033043,
+      "comfort": 52.019609
+     },
+     "most_accessible": {
+      "length_m": 1092.998153,
+      "overall": 85.751534,
+      "perceived_safety": 74.078054,
+      "accessibility": 94.721515,
+      "road_safety": 84.033043,
+      "comfort": 52.019609
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1092.198233,
+      "overall": 81.121531,
+      "perceived_safety": 73.959959,
+      "accessibility": 94.516863,
+      "road_safety": 84.481741,
+      "comfort": 51.609636
+     },
+     "best_score": {
+      "length_m": 1092.198233,
+      "overall": 81.121531,
+      "perceived_safety": 73.959959,
+      "accessibility": 94.516863,
+      "road_safety": 84.481741,
+      "comfort": 51.609636
+     },
+     "most_accessible": {
+      "length_m": 1092.998153,
+      "overall": 80.941722,
+      "perceived_safety": 74.078054,
+      "accessibility": 94.721515,
+      "road_safety": 84.033043,
+      "comfort": 52.019609
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.744157,
+   "o_lon": -9.138916,
+   "d_lat": 38.739654,
+   "d_lon": -9.129831,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1170.129236,
+      "overall": 74.873639,
+      "perceived_safety": 81.0866,
+      "accessibility": 90.137442,
+      "road_safety": 70.239468,
+      "comfort": 36.028019
+     },
+     "best_score": {
+      "length_m": 1187.463808,
+      "overall": 78.102927,
+      "perceived_safety": 80.428407,
+      "accessibility": 91.441255,
+      "road_safety": 81.47395,
+      "comfort": 41.505456
+     },
+     "most_accessible": {
+      "length_m": 1170.129236,
+      "overall": 74.873639,
+      "perceived_safety": 81.0866,
+      "accessibility": 90.137442,
+      "road_safety": 70.239468,
+      "comfort": 36.028019
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1170.129236,
+      "overall": 78.109674,
+      "perceived_safety": 90.332415,
+      "accessibility": 90.137442,
+      "road_safety": 70.239468,
+      "comfort": 36.028019
+     },
+     "best_score": {
+      "length_m": 1187.463808,
+      "overall": 81.846717,
+      "perceived_safety": 91.124949,
+      "accessibility": 91.441255,
+      "road_safety": 81.47395,
+      "comfort": 41.505456
+     },
+     "most_accessible": {
+      "length_m": 1170.129236,
+      "overall": 78.109674,
+      "perceived_safety": 90.332415,
+      "accessibility": 90.137442,
+      "road_safety": 70.239468,
+      "comfort": 36.028019
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1170.129236,
+      "overall": 80.384177,
+      "perceived_safety": 81.0866,
+      "accessibility": 90.137442,
+      "road_safety": 70.239468,
+      "comfort": 36.028019
+     },
+     "best_score": {
+      "length_m": 1187.463808,
+      "overall": 83.300652,
+      "perceived_safety": 80.428407,
+      "accessibility": 91.441255,
+      "road_safety": 81.47395,
+      "comfort": 41.505456
+     },
+     "most_accessible": {
+      "length_m": 1187.463808,
+      "overall": 83.300652,
+      "perceived_safety": 80.428407,
+      "accessibility": 91.441255,
+      "road_safety": 81.47395,
+      "comfort": 41.505456
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1170.129236,
+      "overall": 71.430089,
+      "perceived_safety": 81.0866,
+      "accessibility": 90.137442,
+      "road_safety": 70.239468,
+      "comfort": 36.028019
+     },
+     "best_score": {
+      "length_m": 1196.494657,
+      "overall": 81.228333,
+      "perceived_safety": 81.714326,
+      "accessibility": 90.925752,
+      "road_safety": 85.615635,
+      "comfort": 39.629404
+     },
+     "most_accessible": {
+      "length_m": 1170.129236,
+      "overall": 71.430089,
+      "perceived_safety": 81.0866,
+      "accessibility": 90.137442,
+      "road_safety": 70.239468,
+      "comfort": 36.028019
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.73843,
+   "o_lon": -9.130386,
+   "d_lat": 38.74298,
+   "d_lon": -9.133731,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 882.83695,
+      "overall": 71.254934,
+      "perceived_safety": 74.836488,
+      "accessibility": 91.020817,
+      "road_safety": 75.979553,
+      "comfort": 17.066718
+     },
+     "best_score": {
+      "length_m": 882.83695,
+      "overall": 71.254934,
+      "perceived_safety": 74.836488,
+      "accessibility": 91.020817,
+      "road_safety": 75.979553,
+      "comfort": 17.066718
+     },
+     "most_accessible": {
+      "length_m": 882.83695,
+      "overall": 71.254934,
+      "perceived_safety": 74.836488,
+      "accessibility": 91.020817,
+      "road_safety": 75.979553,
+      "comfort": 17.066718
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 882.83695,
+      "overall": 71.702243,
+      "perceived_safety": 76.114512,
+      "accessibility": 91.020817,
+      "road_safety": 75.979553,
+      "comfort": 17.066718
+     },
+     "best_score": {
+      "length_m": 903.869865,
+      "overall": 75.014514,
+      "perceived_safety": 85.777072,
+      "accessibility": 92.185919,
+      "road_safety": 76.905657,
+      "comfort": 13.037543
+     },
+     "most_accessible": {
+      "length_m": 882.83695,
+      "overall": 71.702243,
+      "perceived_safety": 76.114512,
+      "accessibility": 91.020817,
+      "road_safety": 75.979553,
+      "comfort": 17.066718
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 882.83695,
+      "overall": 78.941568,
+      "perceived_safety": 74.836488,
+      "accessibility": 91.020817,
+      "road_safety": 75.979553,
+      "comfort": 17.066718
+     },
+     "best_score": {
+      "length_m": 882.83695,
+      "overall": 78.941568,
+      "perceived_safety": 74.836488,
+      "accessibility": 91.020817,
+      "road_safety": 75.979553,
+      "comfort": 17.066718
+     },
+     "most_accessible": {
+      "length_m": 882.83695,
+      "overall": 78.941568,
+      "perceived_safety": 74.836488,
+      "accessibility": 91.020817,
+      "road_safety": 75.979553,
+      "comfort": 17.066718
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 882.83695,
+      "overall": 72.172999,
+      "perceived_safety": 74.836488,
+      "accessibility": 91.020817,
+      "road_safety": 75.979553,
+      "comfort": 17.066718
+     },
+     "best_score": {
+      "length_m": 882.83695,
+      "overall": 72.172999,
+      "perceived_safety": 74.836488,
+      "accessibility": 91.020817,
+      "road_safety": 75.979553,
+      "comfort": 17.066718
+     },
+     "most_accessible": {
+      "length_m": 882.83695,
+      "overall": 72.172999,
+      "perceived_safety": 74.836488,
+      "accessibility": 91.020817,
+      "road_safety": 75.979553,
+      "comfort": 17.066718
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.737264,
+   "o_lon": -9.140694,
+   "d_lat": 38.741471,
+   "d_lon": -9.126621,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1894.083585,
+      "overall": 79.008369,
+      "perceived_safety": 75.200388,
+      "accessibility": 91.192638,
+      "road_safety": 85.635949,
+      "comfort": 54.688349
+     },
+     "best_score": {
+      "length_m": 1915.357492,
+      "overall": 81.550139,
+      "perceived_safety": 79.975989,
+      "accessibility": 93.448112,
+      "road_safety": 86.984066,
+      "comfort": 54.181979
+     },
+     "most_accessible": {
+      "length_m": 1941.527396,
+      "overall": 76.889394,
+      "perceived_safety": 74.191823,
+      "accessibility": 94.759244,
+      "road_safety": 80.625645,
+      "comfort": 42.46236
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1894.083585,
+      "overall": 75.415345,
+      "perceived_safety": 64.934603,
+      "accessibility": 91.192638,
+      "road_safety": 85.635949,
+      "comfort": 54.688349
+     },
+     "best_score": {
+      "length_m": 1934.372032,
+      "overall": 79.612969,
+      "perceived_safety": 71.667484,
+      "accessibility": 93.952057,
+      "road_safety": 89.792564,
+      "comfort": 55.901462
+     },
+     "most_accessible": {
+      "length_m": 1941.527396,
+      "overall": 69.774274,
+      "perceived_safety": 53.862909,
+      "accessibility": 94.759244,
+      "road_safety": 80.625645,
+      "comfort": 42.46236
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1894.083585,
+      "overall": 84.309868,
+      "perceived_safety": 75.200388,
+      "accessibility": 91.192638,
+      "road_safety": 85.635949,
+      "comfort": 54.688349
+     },
+     "best_score": {
+      "length_m": 1934.872223,
+      "overall": 87.293431,
+      "perceived_safety": 79.082253,
+      "accessibility": 93.953419,
+      "road_safety": 89.80227,
+      "comfort": 55.887011
+     },
+     "most_accessible": {
+      "length_m": 1941.527396,
+      "overall": 84.324402,
+      "perceived_safety": 74.191823,
+      "accessibility": 94.759244,
+      "road_safety": 80.625645,
+      "comfort": 42.46236
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1894.083585,
+      "overall": 81.809358,
+      "perceived_safety": 75.200388,
+      "accessibility": 91.192638,
+      "road_safety": 85.635949,
+      "comfort": 54.688349
+     },
+     "best_score": {
+      "length_m": 1934.172399,
+      "overall": 85.434396,
+      "perceived_safety": 78.201355,
+      "accessibility": 93.784906,
+      "road_safety": 90.152398,
+      "comfort": 55.450178
+     },
+     "most_accessible": {
+      "length_m": 1941.527396,
+      "overall": 77.964283,
+      "perceived_safety": 74.191823,
+      "accessibility": 94.759244,
+      "road_safety": 80.625645,
+      "comfort": 42.46236
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.736421,
+   "o_lon": -9.138265,
+   "d_lat": 38.739515,
+   "d_lon": -9.129141,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1203.085989,
+      "overall": 71.464333,
+      "perceived_safety": 63.280972,
+      "accessibility": 92.800475,
+      "road_safety": 83.558574,
+      "comfort": 31.760902
+     },
+     "best_score": {
+      "length_m": 1214.857784,
+      "overall": 72.896382,
+      "perceived_safety": 66.409835,
+      "accessibility": 94.216594,
+      "road_safety": 85.068448,
+      "comfort": 29.161816
+     },
+     "most_accessible": {
+      "length_m": 1214.899221,
+      "overall": 72.896008,
+      "perceived_safety": 66.407877,
+      "accessibility": 94.21779,
+      "road_safety": 85.068957,
+      "comfort": 29.160822
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1203.085989,
+      "overall": 72.168903,
+      "perceived_safety": 65.29403,
+      "accessibility": 92.800475,
+      "road_safety": 83.558574,
+      "comfort": 31.760902
+     },
+     "best_score": {
+      "length_m": 1205.840366,
+      "overall": 73.144594,
+      "perceived_safety": 69.430265,
+      "accessibility": 93.021487,
+      "road_safety": 83.504102,
+      "comfort": 28.2449
+     },
+     "most_accessible": {
+      "length_m": 1214.899221,
+      "overall": 72.267219,
+      "perceived_safety": 64.611335,
+      "accessibility": 94.21779,
+      "road_safety": 85.068957,
+      "comfort": 29.160822
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1203.085989,
+      "overall": 80.882307,
+      "perceived_safety": 63.280972,
+      "accessibility": 92.800475,
+      "road_safety": 83.558574,
+      "comfort": 31.760902
+     },
+     "best_score": {
+      "length_m": 1214.857784,
+      "overall": 82.16788,
+      "perceived_safety": 66.409835,
+      "accessibility": 94.216594,
+      "road_safety": 85.068448,
+      "comfort": 29.161816
+     },
+     "most_accessible": {
+      "length_m": 1214.899221,
+      "overall": 82.168281,
+      "perceived_safety": 66.407877,
+      "accessibility": 94.21779,
+      "road_safety": 85.068957,
+      "comfort": 29.160822
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1203.085989,
+      "overall": 76.723452,
+      "perceived_safety": 63.280972,
+      "accessibility": 92.800475,
+      "road_safety": 83.558574,
+      "comfort": 31.760902
+     },
+     "best_score": {
+      "length_m": 1214.857784,
+      "overall": 78.051215,
+      "perceived_safety": 66.409835,
+      "accessibility": 94.216594,
+      "road_safety": 85.068448,
+      "comfort": 29.161816
+     },
+     "most_accessible": {
+      "length_m": 1203.085989,
+      "overall": 76.723452,
+      "perceived_safety": 63.280972,
+      "accessibility": 92.800475,
+      "road_safety": 83.558574,
+      "comfort": 31.760902
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.740567,
+   "o_lon": -9.139461,
+   "d_lat": 38.739545,
+   "d_lon": -9.132396,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 858.628732,
+      "overall": 82.85278,
+      "perceived_safety": 82.194431,
+      "accessibility": 91.503863,
+      "road_safety": 89.884105,
+      "comfort": 57.711664
+     },
+     "best_score": {
+      "length_m": 858.836545,
+      "overall": 82.939965,
+      "perceived_safety": 82.337367,
+      "accessibility": 91.658999,
+      "road_safety": 89.880264,
+      "comfort": 57.654229
+     },
+     "most_accessible": {
+      "length_m": 858.836545,
+      "overall": 82.939965,
+      "perceived_safety": 82.337367,
+      "accessibility": 91.658999,
+      "road_safety": 89.880264,
+      "comfort": 57.654229
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 858.628732,
+      "overall": 82.254722,
+      "perceived_safety": 80.485694,
+      "accessibility": 91.503863,
+      "road_safety": 89.884105,
+      "comfort": 57.711664
+     },
+     "best_score": {
+      "length_m": 858.628732,
+      "overall": 82.254722,
+      "perceived_safety": 80.485694,
+      "accessibility": 91.503863,
+      "road_safety": 89.884105,
+      "comfort": 57.711664
+     },
+     "most_accessible": {
+      "length_m": 858.836545,
+      "overall": 82.271983,
+      "perceived_safety": 80.428847,
+      "accessibility": 91.658999,
+      "road_safety": 89.880264,
+      "comfort": 57.654229
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 858.628732,
+      "overall": 86.485265,
+      "perceived_safety": 82.194431,
+      "accessibility": 91.503863,
+      "road_safety": 89.884105,
+      "comfort": 57.711664
+     },
+     "best_score": {
+      "length_m": 858.836545,
+      "overall": 86.593467,
+      "perceived_safety": 82.337367,
+      "accessibility": 91.658999,
+      "road_safety": 89.880264,
+      "comfort": 57.654229
+     },
+     "most_accessible": {
+      "length_m": 858.836545,
+      "overall": 86.593467,
+      "perceived_safety": 82.337367,
+      "accessibility": 91.658999,
+      "road_safety": 89.880264,
+      "comfort": 57.654229
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 858.628732,
+      "overall": 85.756374,
+      "perceived_safety": 82.194431,
+      "accessibility": 91.503863,
+      "road_safety": 89.884105,
+      "comfort": 57.711664
+     },
+     "best_score": {
+      "length_m": 858.836545,
+      "overall": 85.793036,
+      "perceived_safety": 82.337367,
+      "accessibility": 91.658999,
+      "road_safety": 89.880264,
+      "comfort": 57.654229
+     },
+     "most_accessible": {
+      "length_m": 858.836545,
+      "overall": 85.793036,
+      "perceived_safety": 82.337367,
+      "accessibility": 91.658999,
+      "road_safety": 89.880264,
+      "comfort": 57.654229
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.742993,
+   "o_lon": -9.129672,
+   "d_lat": 38.742461,
+   "d_lon": -9.136555,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 860.206179,
+      "overall": 74.378821,
+      "perceived_safety": 78.279903,
+      "accessibility": 91.249442,
+      "road_safety": 71.343475,
+      "comfort": 35.582183
+     },
+     "best_score": {
+      "length_m": 863.267616,
+      "overall": 75.595741,
+      "perceived_safety": 79.231961,
+      "accessibility": 90.823045,
+      "road_safety": 73.189005,
+      "comfort": 39.8656
+     },
+     "most_accessible": {
+      "length_m": 860.206179,
+      "overall": 74.378821,
+      "perceived_safety": 78.279903,
+      "accessibility": 91.249442,
+      "road_safety": 71.343475,
+      "comfort": 35.582183
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 860.206179,
+      "overall": 73.674852,
+      "perceived_safety": 76.268561,
+      "accessibility": 91.249442,
+      "road_safety": 71.343475,
+      "comfort": 35.582183
+     },
+     "best_score": {
+      "length_m": 863.267616,
+      "overall": 74.458304,
+      "perceived_safety": 75.982142,
+      "accessibility": 90.823045,
+      "road_safety": 73.189005,
+      "comfort": 39.8656
+     },
+     "most_accessible": {
+      "length_m": 860.206179,
+      "overall": 73.674852,
+      "perceived_safety": 76.268561,
+      "accessibility": 91.249442,
+      "road_safety": 71.343475,
+      "comfort": 35.582183
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 860.206179,
+      "overall": 80.75139,
+      "perceived_safety": 78.279903,
+      "accessibility": 91.249442,
+      "road_safety": 71.343475,
+      "comfort": 35.582183
+     },
+     "best_score": {
+      "length_m": 863.267616,
+      "overall": 81.343532,
+      "perceived_safety": 79.231961,
+      "accessibility": 90.823045,
+      "road_safety": 73.189005,
+      "comfort": 39.8656
+     },
+     "most_accessible": {
+      "length_m": 865.842483,
+      "overall": 81.284496,
+      "perceived_safety": 77.581091,
+      "accessibility": 91.847814,
+      "road_safety": 71.646484,
+      "comfort": 37.916708
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 860.206179,
+      "overall": 71.793705,
+      "perceived_safety": 78.279903,
+      "accessibility": 91.249442,
+      "road_safety": 71.343475,
+      "comfort": 35.582183
+     },
+     "best_score": {
+      "length_m": 863.267616,
+      "overall": 73.408214,
+      "perceived_safety": 79.231961,
+      "accessibility": 90.823045,
+      "road_safety": 73.189005,
+      "comfort": 39.8656
+     },
+     "most_accessible": {
+      "length_m": 860.206179,
+      "overall": 71.793705,
+      "perceived_safety": 78.279903,
+      "accessibility": 91.249442,
+      "road_safety": 71.343475,
+      "comfort": 35.582183
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.744706,
+   "o_lon": -9.14006,
+   "d_lat": 38.73689,
+   "d_lon": -9.140633,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1146.107708,
+      "overall": 80.41429,
+      "perceived_safety": 77.255046,
+      "accessibility": 93.654681,
+      "road_safety": 87.481417,
+      "comfort": 51.882244
+     },
+     "best_score": {
+      "length_m": 1146.418549,
+      "overall": 80.69293,
+      "perceived_safety": 77.674825,
+      "accessibility": 94.021877,
+      "road_safety": 87.655937,
+      "comfort": 51.793268
+     },
+     "most_accessible": {
+      "length_m": 1153.574047,
+      "overall": 80.774045,
+      "perceived_safety": 78.926676,
+      "accessibility": 94.983505,
+      "road_safety": 84.413096,
+      "comfort": 51.813588
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1146.107708,
+      "overall": 73.072179,
+      "perceived_safety": 56.277585,
+      "accessibility": 93.654681,
+      "road_safety": 87.481417,
+      "comfort": 51.882244
+     },
+     "best_score": {
+      "length_m": 1147.929487,
+      "overall": 73.414371,
+      "perceived_safety": 56.895365,
+      "accessibility": 93.831907,
+      "road_safety": 87.748206,
+      "comfort": 52.011867
+     },
+     "most_accessible": {
+      "length_m": 1153.574047,
+      "overall": 73.39353,
+      "perceived_safety": 57.839489,
+      "accessibility": 94.983505,
+      "road_safety": 84.413096,
+      "comfort": 51.813588
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1146.107708,
+      "overall": 86.091502,
+      "perceived_safety": 77.255046,
+      "accessibility": 93.654681,
+      "road_safety": 87.481417,
+      "comfort": 51.882244
+     },
+     "best_score": {
+      "length_m": 1146.418549,
+      "overall": 86.392067,
+      "perceived_safety": 77.674825,
+      "accessibility": 94.021877,
+      "road_safety": 87.655937,
+      "comfort": 51.793268
+     },
+     "most_accessible": {
+      "length_m": 1153.574047,
+      "overall": 86.672427,
+      "perceived_safety": 78.926676,
+      "accessibility": 94.983505,
+      "road_safety": 84.413096,
+      "comfort": 51.813588
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1146.107708,
+      "overall": 83.313534,
+      "perceived_safety": 77.255046,
+      "accessibility": 93.654681,
+      "road_safety": 87.481417,
+      "comfort": 51.882244
+     },
+     "best_score": {
+      "length_m": 1146.85162,
+      "overall": 83.755811,
+      "perceived_safety": 77.82083,
+      "accessibility": 93.972809,
+      "road_safety": 88.675152,
+      "comfort": 47.816735
+     },
+     "most_accessible": {
+      "length_m": 1153.574047,
+      "overall": 81.915743,
+      "perceived_safety": 78.926676,
+      "accessibility": 94.983505,
+      "road_safety": 84.413096,
+      "comfort": 51.813588
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.742616,
+   "o_lon": -9.139389,
+   "d_lat": 38.737367,
+   "d_lon": -9.134683,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 961.022141,
+      "overall": 83.102704,
+      "perceived_safety": 80.035514,
+      "accessibility": 96.712508,
+      "road_safety": 82.7883,
+      "comfort": 63.459079
+     },
+     "best_score": {
+      "length_m": 961.022141,
+      "overall": 83.102704,
+      "perceived_safety": 80.035514,
+      "accessibility": 96.712508,
+      "road_safety": 82.7883,
+      "comfort": 63.459079
+     },
+     "most_accessible": {
+      "length_m": 961.779591,
+      "overall": 83.178871,
+      "perceived_safety": 80.428059,
+      "accessibility": 97.024612,
+      "road_safety": 82.771898,
+      "comfort": 62.448584
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 961.022141,
+      "overall": 89.991068,
+      "perceived_safety": 99.716553,
+      "accessibility": 96.712508,
+      "road_safety": 82.7883,
+      "comfort": 63.459079
+     },
+     "best_score": {
+      "length_m": 961.022141,
+      "overall": 89.991068,
+      "perceived_safety": 99.716553,
+      "accessibility": 96.712508,
+      "road_safety": 82.7883,
+      "comfort": 63.459079
+     },
+     "most_accessible": {
+      "length_m": 961.779591,
+      "overall": 89.929923,
+      "perceived_safety": 99.716776,
+      "accessibility": 97.024612,
+      "road_safety": 82.771898,
+      "comfort": 62.448584
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 961.022141,
+      "overall": 88.796985,
+      "perceived_safety": 80.035514,
+      "accessibility": 96.712508,
+      "road_safety": 82.7883,
+      "comfort": 63.459079
+     },
+     "best_score": {
+      "length_m": 961.779591,
+      "overall": 88.939619,
+      "perceived_safety": 80.428059,
+      "accessibility": 97.024612,
+      "road_safety": 82.771898,
+      "comfort": 62.448584
+     },
+     "most_accessible": {
+      "length_m": 961.779591,
+      "overall": 88.939619,
+      "perceived_safety": 80.428059,
+      "accessibility": 97.024612,
+      "road_safety": 82.771898,
+      "comfort": 62.448584
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 961.022141,
+      "overall": 82.531092,
+      "perceived_safety": 80.035514,
+      "accessibility": 96.712508,
+      "road_safety": 82.7883,
+      "comfort": 63.459079
+     },
+     "best_score": {
+      "length_m": 961.022141,
+      "overall": 82.531092,
+      "perceived_safety": 80.035514,
+      "accessibility": 96.712508,
+      "road_safety": 82.7883,
+      "comfort": 63.459079
+     },
+     "most_accessible": {
+      "length_m": 961.779591,
+      "overall": 82.525898,
+      "perceived_safety": 80.428059,
+      "accessibility": 97.024612,
+      "road_safety": 82.771898,
+      "comfort": 62.448584
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.741093,
+   "o_lon": -9.138737,
+   "d_lat": 38.738418,
+   "d_lon": -9.12909,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 1284.073146,
+      "overall": 82.388374,
+      "perceived_safety": 80.459453,
+      "accessibility": 93.963153,
+      "road_safety": 90.913438,
+      "comfort": 52.372878
+     },
+     "best_score": {
+      "length_m": 1284.40964,
+      "overall": 82.421022,
+      "perceived_safety": 80.444766,
+      "accessibility": 93.85734,
+      "road_safety": 90.885459,
+      "comfort": 52.873734
+     },
+     "most_accessible": {
+      "length_m": 1286.32959,
+      "overall": 82.442833,
+      "perceived_safety": 79.991578,
+      "accessibility": 94.666674,
+      "road_safety": 90.657576,
+      "comfort": 52.761755
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 1284.073146,
+      "overall": 79.825668,
+      "perceived_safety": 73.137436,
+      "accessibility": 93.963153,
+      "road_safety": 90.913438,
+      "comfort": 52.372878
+     },
+     "best_score": {
+      "length_m": 1288.971989,
+      "overall": 83.885811,
+      "perceived_safety": 82.505781,
+      "accessibility": 94.013317,
+      "road_safety": 90.60884,
+      "comfort": 57.886832
+     },
+     "most_accessible": {
+      "length_m": 1286.32959,
+      "overall": 79.994305,
+      "perceived_safety": 72.995785,
+      "accessibility": 94.666674,
+      "road_safety": 90.657576,
+      "comfort": 52.761755
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 1284.073146,
+      "overall": 87.321113,
+      "perceived_safety": 80.459453,
+      "accessibility": 93.963153,
+      "road_safety": 90.913438,
+      "comfort": 52.372878
+     },
+     "best_score": {
+      "length_m": 1286.32959,
+      "overall": 87.673553,
+      "perceived_safety": 79.991578,
+      "accessibility": 94.666674,
+      "road_safety": 90.657576,
+      "comfort": 52.761755
+     },
+     "most_accessible": {
+      "length_m": 1286.32959,
+      "overall": 87.673553,
+      "perceived_safety": 79.991578,
+      "accessibility": 94.666674,
+      "road_safety": 90.657576,
+      "comfort": 52.761755
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 1284.073146,
+      "overall": 85.948741,
+      "perceived_safety": 80.459453,
+      "accessibility": 93.963153,
+      "road_safety": 90.913438,
+      "comfort": 52.372878
+     },
+     "best_score": {
+      "length_m": 1284.073146,
+      "overall": 85.948741,
+      "perceived_safety": 80.459453,
+      "accessibility": 93.963153,
+      "road_safety": 90.913438,
+      "comfort": 52.372878
+     },
+     "most_accessible": {
+      "length_m": 1286.32959,
+      "overall": 85.869459,
+      "perceived_safety": 79.991578,
+      "accessibility": 94.666674,
+      "road_safety": 90.657576,
+      "comfort": 52.761755
+     }
+    }
+   }
+  },
+  {
+   "o_lat": 38.740978,
+   "o_lon": -9.133298,
+   "d_lat": 38.739446,
+   "d_lon": -9.126823,
+   "variants": {
+    "default_night_l1": {
+     "shortest": {
+      "length_m": 859.1452,
+      "overall": 73.147966,
+      "perceived_safety": 71.498643,
+      "accessibility": 89.036973,
+      "road_safety": 73.094916,
+      "comfort": 45.289106
+     },
+     "best_score": {
+      "length_m": 880.227882,
+      "overall": 78.151572,
+      "perceived_safety": 80.360928,
+      "accessibility": 93.62853,
+      "road_safety": 77.118477,
+      "comfort": 43.419953
+     },
+     "most_accessible": {
+      "length_m": 879.719283,
+      "overall": 78.037394,
+      "perceived_safety": 80.04298,
+      "accessibility": 93.625396,
+      "road_safety": 77.08987,
+      "comfort": 43.445056
+     }
+    },
+    "default_day_l1": {
+     "shortest": {
+      "length_m": 859.1452,
+      "overall": 68.883244,
+      "perceived_safety": 59.313723,
+      "accessibility": 89.036973,
+      "road_safety": 73.094916,
+      "comfort": 45.289106
+     },
+     "best_score": {
+      "length_m": 879.72769,
+      "overall": 73.498946,
+      "perceived_safety": 67.076171,
+      "accessibility": 93.62535,
+      "road_safety": 77.089922,
+      "comfort": 43.444641
+     },
+     "most_accessible": {
+      "length_m": 879.719283,
+      "overall": 73.442605,
+      "perceived_safety": 66.915011,
+      "accessibility": 93.625396,
+      "road_safety": 77.08987,
+      "comfort": 43.445056
+     }
+    },
+    "access_night_l2": {
+     "shortest": {
+      "length_m": 859.1452,
+      "overall": 79.640128,
+      "perceived_safety": 71.498643,
+      "accessibility": 89.036973,
+      "road_safety": 73.094916,
+      "comfort": 45.289106
+     },
+     "best_score": {
+      "length_m": 880.227882,
+      "overall": 84.141024,
+      "perceived_safety": 80.360928,
+      "accessibility": 93.62853,
+      "road_safety": 77.118477,
+      "comfort": 43.419953
+     },
+     "most_accessible": {
+      "length_m": 879.719283,
+      "overall": 84.089671,
+      "perceived_safety": 80.04298,
+      "accessibility": 93.625396,
+      "road_safety": 77.08987,
+      "comfort": 43.445056
+     }
+    },
+    "road_night_l1_stepfree": {
+     "shortest": {
+      "length_m": 859.1452,
+      "overall": 72.466203,
+      "perceived_safety": 71.498643,
+      "accessibility": 89.036973,
+      "road_safety": 73.094916,
+      "comfort": 45.289106
+     },
+     "best_score": {
+      "length_m": 898.814944,
+      "overall": 80.036118,
+      "perceived_safety": 79.584995,
+      "accessibility": 94.150634,
+      "road_safety": 83.57341,
+      "comfort": 38.31728
+     },
+     "most_accessible": {
+      "length_m": 879.719283,
+      "overall": 76.648684,
+      "perceived_safety": 80.04298,
+      "accessibility": 93.625396,
+      "road_safety": 77.08987,
+      "comfort": 43.445056
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+Copyright (c) 2026 Francisco Tomás Ferreira. All rights reserved.
+
+This repository is made public so that its code and documentation can be read. No licence is granted: the code and
+documentation may not be copied, modified, redistributed or otherwise reused without the author's prior written
+permission.
+
+The data used by the project are not included in this repository and keep their own licences, as do the figures and
+tables derived from them: OpenStreetMap (ODbL 1.0, © OpenStreetMap contributors), Câmara Municipal de Lisboa open data
+(CC0), DGT LiDAR 2024 and CAOP 2025 (CC BY 4.0). See documentation/data_sources.md.

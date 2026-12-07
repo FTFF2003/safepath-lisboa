@@ -1,0 +1,41 @@
+id,name,parish,stratum,class,road_class_context,length_m,mean_distance_to_cml_lamp_m,category,longest_gap_between_lamps_m_exploratory,lat,lon
+1,Doca de Alcântara,Estrela,>60,primary,primary,45,145.7,sem candeeiros públicos próximos,45.0,38.700783,-9.17447
+2,Cais do Gás,Misericórdia,>60,service,service,48,73.5,sem candeeiros públicos próximos,47.9,38.705731,-9.148517
+3,Cais das Pombas,Misericórdia,20-60,path,,88,55.3,,88.1,38.705455,-9.14204
+4,Rua Julieta Ferrão,Avenidas Novas,20-60,service,service,89,23.0,,88.9,38.744567,-9.153307
+5,Rotunda República da Colômbia,Parque das Nações,20-60,secondary,secondary,42,34.4,,41.8,38.785777,-9.100236
+6,Pista Mata de São Domingos,São Domingos de Benfica,>60,service,service,111,89.2,sem candeeiros públicos próximos,110.8,38.742194,-9.188463
+7,Rua B,Olivais,>60,residential,residential,57,189.6,sem candeeiros públicos próximos,56.8,38.772905,-9.128033
+8,Praça de Espanha,Avenidas Novas,<20,primary,primary,88,15.0,,37.8,38.738287,-9.156993
+9,Estrada da Pimenteira,Alcântara,<20,secondary,secondary,126,11.0,,37.4,38.722101,-9.181786
+10,Rua Fernanda Montemor;Rua do Telhal aos Olivais,Marvila,>60,residential,residential,135,61.1,sem candeeiros públicos próximos,135.0,38.74572,-9.099635
+11,Pátio do Bagatela,Santo António,20-60,pedestrian,,104,20.1,,90.7,38.723516,-9.15577
+12,Estrada Militar,Lumiar,>60,tertiary,tertiary,46,147.1,sem candeeiros públicos próximos,45.6,38.77695,-9.174402
+13,Rua E Projectada à Rua Rogério de Moura,Santa Clara,20-60,living_street,living_street,51,31.4,,50.8,38.783295,-9.147848
+14,Rua Professor Sedas Nunes,Carnide,>60,residential,residential,514,114.4,sem candeeiros públicos próximos,507.0,38.765345,-9.194424
+15,Rua de Macau,Arroios,20-60,residential,residential,101,34.4,,100.7,38.724835,-9.131789
+16,Cais C,Santa Maria Maior,>60,footway,,41,95.4,sem candeeiros públicos próximos,40.9,38.706149,-9.135082
+17,Rua da Fábrica de Estamparia,Beato,<20,residential,residential,64,8.5,,14.2,38.735597,-9.120571
+18,Rua General França Borges,Santa Clara,<20,steps,,78,9.3,,34.4,38.791002,-9.149441
+19,Quinta do Alto,Alvalade,20-60,service,service,116,45.0,,116.2,38.762075,-9.138373
+20,Pátio do Paiol de Baixo,Campo de Ourique,<20,footway,,42,5.2,,15.4,38.720288,-9.162844
+21,Beco da Guia,Santa Maria Maior,20-60,footway,,49,31.1,,49.4,38.715789,-9.134107
+22,Passeio Carlos do Carmo,Alcântara,>60,pedestrian,service,575,79.9,sem candeeiros públicos próximos,575.0,38.697729,-9.182332
+23,Alameda dos Oceanos,Parque das Nações,<20,pedestrian,,48,8.3,,24.3,38.770675,-9.095564
+24,Rua Feio Terenas,Penha de França,20-60,residential,residential,95,31.4,,92.5,38.723076,-9.13071
+25,Pista Caminho da Água,São Domingos de Benfica,20-60,unclassified,unclassified,46,27.7,,44.7,38.743629,-9.188819
+26,Rua Filipe Duarte,Lumiar,20-60,path,,84,27.7,,84.4,38.757951,-9.162765
+27,Praça do Comércio,Santa Maria Maior,<20,service,service,76,19.4,,60.6,38.708111,-9.137142
+28,Avenida José Malhoa,Campolide,20-60,tertiary,tertiary,56,20.7,,55.9,38.738158,-9.166805
+29,Vila Berta,São Vicente,20-60,residential,residential,115,20.7,,91.6,38.71785,-9.12899
+30,Rua Maria José Nogueira Pinto,Marvila,>60,residential,residential,45,77.2,sem candeeiros públicos próximos,45.5,38.745603,-9.098511
+31,Eixo Central,Santa Clara,>60,secondary,secondary,118,68.6,sem candeeiros públicos próximos,117.6,38.778284,-9.147077
+32,Rua Particular à Rua do Cruzeiro,Ajuda,<20,living_street,living_street,56,9.0,,32.8,38.7069,-9.190526
+33,Rua do Brasil,Olivais,20-60,primary,primary,128,39.3,,127.7,38.77786,-9.110497
+34,Passeio das Tágides,Parque das Nações,>60,footway,,499,135.1,sem candeeiros públicos próximos,499.0,38.76122,-9.090773
+35,Rua General Gomes Araújo,Estrela,>60,service,service,850,265.7,sem candeeiros públicos próximos,850.3,38.701041,-9.167593
+36,Doca de Belém,Belém,>60,living_street,living_street,116,84.8,sem candeeiros públicos próximos,116.3,38.694584,-9.202943
+37,Avenida de Ceuta,Estrela,<20,trunk,trunk,229,11.3,,37.2,38.709604,-9.173866
+38,Avenida dos Estados Unidos da América,Alvalade,<20,tertiary,tertiary,68,9.3,,27.5,38.749529,-9.137496
+39,Pista Ponte Nº 2,Benfica,>60,unclassified,unclassified,141,109.2,sem candeeiros públicos próximos,140.6,38.724757,-9.200961
+40,Rua Padre Manuel Alves Correia,Alcântara,20-60,residential,residential,143,23.2,,115.8,38.706666,-9.188489
