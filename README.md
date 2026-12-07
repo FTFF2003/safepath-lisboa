@@ -1,8 +1,9 @@
+
 # SafePath
 
 Walking, cycling and GIRA (Lisbon's shared bikes) routes in Lisbon, with transparent scores built from open data.
 
-<!-- VIDEO -->
+(https://github.com/user-attachments/assets/0d8c638a-d461-49e9-9e82-b899acd751cb)
 
 ## What it does
 
